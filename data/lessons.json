@@ -1,15 +1,22 @@
 {
-  "count": 1,
+  "count": 2,
   "categories": [
     {
       "name": "Fundamentals of Instruction",
       "lessons": [
         {
-          "title": "Sample Lesson: The Learning Process",
-          "description": "Example deck showing how lessons appear in the library. Delete this file once you add your own.",
-          "href": "lessons/01-fundamentals-of-instruction/01-sample-lesson.html",
-          "file": "01-sample-lesson.html",
-          "sizeKB": 2
+          "title": "The Learning Process",
+          "description": "How people learn: domains and levels of learning, laws of learning, Bloom and Vygotsky, skill acquisition, memory, and transfer. ACS Area I, Task B.",
+          "href": "lessons/01-fundamentals-of-instruction/01-The Learning Process.html",
+          "file": "01-The Learning Process.html",
+          "sizeKB": 860
+        },
+        {
+          "title": "Planning Instruction and Lesson Plans",
+          "description": "From course of training to a written lesson plan: backward design, performance-based objectives, teaching methods, and a 10-part template worked through for lazy eights. ACS Area I, Task C.",
+          "href": "lessons/01-fundamentals-of-instruction/02-Planning Instruction and Lesson Plans.html",
+          "file": "02-Planning Instruction and Lesson Plans.html",
+          "sizeKB": 919
         }
       ]
     }
