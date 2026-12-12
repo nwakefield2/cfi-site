@@ -1,0 +1,17 @@
+{
+  "count": 1,
+  "categories": [
+    {
+      "name": "Fundamentals of Instruction",
+      "lessons": [
+        {
+          "title": "Sample Lesson: The Learning Process",
+          "description": "Example deck showing how lessons appear in the library. Delete this file once you add your own.",
+          "href": "lessons/01-fundamentals-of-instruction/01-sample-lesson.html",
+          "file": "01-sample-lesson.html",
+          "sizeKB": 2
+        }
+      ]
+    }
+  ]
+}

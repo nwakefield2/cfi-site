@@ -1,0 +1,55 @@
+# cfi.2timothy2.org
+
+Personal flight instructor site: bio, services, photos, and a lesson-plan library.
+Plain HTML/CSS/JS with no framework. Hosted free on GitHub Pages.
+
+## Adding a lesson (the everyday task)
+
+1. Save the HTML slide deck from Claude.
+2. Drop it into a category folder under `lessons/`, for example
+   `lessons/02-private-pilot/03-slow-flight-and-stalls.html`
+3. Commit and push (GitHub Desktop: *Commit to main* → *Push origin*).
+
+That's it. GitHub rebuilds the lesson list automatically, and the site updates in about a minute.
+
+- **Title** shown on the card comes from the deck's `<title>` tag.
+- **Card description** (optional): add this inside the deck's `<head>`:
+  `<meta name="description" content="Slow flight, power-off and power-on stalls per the PPL ACS">`
+- **New category:** make a new folder, e.g. `lessons/03-instrument/`. The folder name becomes
+  the heading ("Instrument"). Leading numbers only set the order and are hidden.
+- Delete `lessons/01-fundamentals-of-instruction/01-sample-lesson.html` once you have real lessons.
+
+## Adding photos
+
+- Headshot: `images/headshot.jpg` (portrait, about 4:5)
+- Gallery: drop photos into `images/gallery/`. The file name becomes the caption, so
+  `02-first-solo-day.jpg` shows as "First Solo Day". Resize to roughly 1600px wide first.
+- Use JPEG, not iPhone HEIC (most browsers can't show HEIC). In Photos, use File → Export → JPEG.
+  This also lets you drop location data, which you don't want on a public site.
+- `photo-originals/` holds the full-size originals and is never uploaded.
+
+## Editing text
+
+Bio, services, rates, and contact info are all in `index.html`. Search for `EDIT`.
+
+## Preview on your Mac
+
+```sh
+python3 build.py              # refresh the lesson/photo lists
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+(Opening `index.html` by double-clicking won't load the lessons or photos; use the server above.)
+
+## One-time hosting setup
+
+1. Create a GitHub repo (e.g. `cfi-site`) and push this folder to its `main` branch.
+2. Repo → **Settings → Pages** → Source: **GitHub Actions**.
+3. Same page → **Custom domain**: `cfi.2timothy2.org` → Save, then tick **Enforce HTTPS** once it's available.
+4. At your DNS provider for 2timothy2.org, add:
+
+   | Type  | Name | Value                     |
+   |-------|------|---------------------------|
+   | CNAME | cfi  | `<your-github-username>.github.io` |
+
+DNS can take a few minutes to a few hours to take effect.

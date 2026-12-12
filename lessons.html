@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson Library · Nathan Wakefield, CFI</title>
+  <meta name="description" content="Flight training lesson plans and briefing slides.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+      N. Wakefield, CFI
+    </a>
+    <ul>
+      <li class="hide-sm"><a href="index.html#about">About</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="lessons.html" class="active">Lessons</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--amber)">Lesson library</p>
+    <h1>Lesson plans &amp; slides</h1>
+    <p>Briefing slides I use with students. Open any lesson in your browser (arrow keys usually advance the slides) or download it to keep.</p>
+  </div>
+</header>
+
+<main class="wrap" style="padding-bottom:70px">
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search lessons, e.g. stalls, weather, airspace…" aria-label="Search lessons">
+  </div>
+  <div class="toolbar" id="chips" style="margin-top:0"></div>
+  <div id="library"></div>
+
+  <p class="note">These materials supplement, and don't replace, instruction from a certificated flight instructor and the current FAA publications (PHAK, AFH, AIM, ACS, and 14 CFR).</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Nathan Wakefield</span>
+    <span>cfi.2timothy2.org</span>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

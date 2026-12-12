@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""
+Regenerates the site's data files from the folders:
+
+  lessons/<category-folder>/<lesson>.html  ->  data/lessons.json
+  images/gallery/<photo>.jpg               ->  data/gallery.json
+
+You normally never need to run this yourself: GitHub runs it on every push.
+Run it locally (python3 build.py) only if you want to preview new lessons.
+
+Naming tips
+  * Folder names become category names:  "02-private-pilot" -> "Private Pilot"
+  * Leading numbers ("01-", "02_") only control order and are hidden.
+  * A lesson's title comes from its <title> tag (or first <h1>).
+  * Optional, inside a lesson's <head>:
+        <meta name="description" content="One-line summary shown on the card">
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+LESSONS = ROOT / "lessons"
+GALLERY = ROOT / "images" / "gallery"
+DATA = ROOT / "data"
+IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+SMALL_WORDS = {"a", "an", "and", "of", "the", "to", "in", "on", "for", "or", "vs", "at", "with", "from", "by"}
+KEEP_UPPER = {"acs", "faa", "ifr", "vfr", "cfi", "cfii", "atc", "adm", "crm", "vor", "gps", "ils", "rnav", "far", "aim", "ppl", "xc"}
+
+
+def pretty(name: str) -> str:
+    """'02-private-pilot' -> 'Private Pilot'"""
+    name = re.sub(r"^\d+[\s._-]*", "", Path(name).stem if "." in name else name)
+    words = re.split(r"[\s_-]+", name.strip())
+    out = []
+    for i, w in enumerate(words):
+        lw = w.lower()
+        if lw in KEEP_UPPER or re.fullmatch(r"n\d{1,5}[a-z]{0,2}", lw):  # tail numbers
+
+            out.append(lw.upper())
+        elif i > 0 and lw in SMALL_WORDS:
+            out.append(lw)
+        else:
+            out.append(w[:1].upper() + w[1:])
+    return " ".join(out) or name
+
+
+def meta(text: str, name: str) -> str | None:
+    for pat in (
+        rf'<meta[^>]+name=["\']{name}["\'][^>]+content=["\']([^"\']*)["\']',
+        rf'<meta[^>]+content=["\']([^"\']*)["\'][^>]+name=["\']{name}["\']',
+    ):
+        m = re.search(pat, text, re.I)
+        if m:
+            return html.unescape(m.group(1)).strip() or None
+    return None
+
+
+def title_of(text: str, fallback: str) -> str:
+    for pat in (r"<title[^>]*>(.*?)</title>", r"<h1[^>]*>(.*?)</h1>"):
+        m = re.search(pat, text, re.I | re.S)
+        if m:
+            t = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
+            t = re.sub(r"\s+", " ", t)
+            if t:
+                return t
+    return fallback
+
+
+def build_lessons() -> dict:
+    categories: dict[str, dict] = {}
+    for f in sorted(LESSONS.rglob("*.html")):
+        rel = f.relative_to(ROOT).as_posix()
+        parts = f.relative_to(LESSONS).parts
+        folder = parts[0] if len(parts) > 1 else "00-general"
+        text = f.read_text(encoding="utf-8", errors="ignore")
+        cat_name = meta(text, "lesson-category") or pretty(folder)
+        cat = categories.setdefault(folder, {"name": cat_name, "lessons": []})
+        cat["lessons"].append({
+            "title": title_of(text, pretty(f.name)),
+            "description": meta(text, "description") or "",
+            "href": rel,
+            "file": f.name,
+            "sizeKB": round(f.stat().st_size / 1024),
+        })
+    ordered = [categories[k] for k in sorted(categories)]
+    return {"count": sum(len(c["lessons"]) for c in ordered), "categories": ordered}
+
+
+def build_gallery() -> list:
+    if not GALLERY.exists():
+        return []
+    return [
+        {"src": p.relative_to(ROOT).as_posix(), "caption": pretty(p.name)}
+        for p in sorted(GALLERY.iterdir())
+        if p.suffix.lower() in IMAGE_EXTS
+    ]
+
+
+def main() -> None:
+    DATA.mkdir(exist_ok=True)
+    lessons = build_lessons()
+    gallery = build_gallery()
+    (DATA / "lessons.json").write_text(json.dumps(lessons, indent=2) + "\n", encoding="utf-8")
+    (DATA / "gallery.json").write_text(json.dumps(gallery, indent=2) + "\n", encoding="utf-8")
+    print(f"lessons: {lessons['count']} in {len(lessons['categories'])} categories")
+    print(f"gallery: {len(gallery)} photos")
+
+
+if __name__ == "__main__":
+    main()

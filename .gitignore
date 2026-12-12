@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+_site/
+photo-originals/
+*.heic
+*.HEIC
