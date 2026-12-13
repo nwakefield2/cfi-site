@@ -33,6 +33,8 @@ jobs:
           mkdir _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' \
                    --exclude 'build.py' --exclude 'README.md' --exclude '.gitkeep' ./ _site/
+      - name: Make lesson animations replay on each slide
+        run: python build.py --inject _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

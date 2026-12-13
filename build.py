@@ -18,6 +18,7 @@ Naming tips
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -100,7 +101,30 @@ def build_gallery() -> list:
     ]
 
 
+REPLAY_MARK = "<!-- deck-replay -->"
+
+
+def inject_replay(site_dir: Path) -> None:
+    """Add assets/deck-replay.js to every published lesson that has animated drawings.
+    Runs on the copy GitHub publishes (_site), so the original decks stay untouched."""
+    script = (ROOT / "assets" / "deck-replay.js").read_text(encoding="utf-8")
+    tag = f"{REPLAY_MARK}<script>{script}</script>"
+    n = 0
+    for f in sorted((site_dir / "lessons").rglob("*.html")):
+        text = f.read_text(encoding="utf-8", errors="ignore")
+        if REPLAY_MARK in text or "data-still=" not in text:
+            continue
+        i = text.lower().rfind("</body>")
+        text = text[:i] + tag + text[i:] if i != -1 else text + tag
+        f.write_text(text, encoding="utf-8")
+        n += 1
+    print(f"replay script added to {n} lesson(s)")
+
+
 def main() -> None:
+    if len(sys.argv) == 3 and sys.argv[1] == "--inject":
+        inject_replay(Path(sys.argv[2]))
+        return
     DATA.mkdir(exist_ok=True)
     lessons = build_lessons()
     gallery = build_gallery()
