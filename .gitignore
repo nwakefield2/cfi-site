@@ -5,3 +5,4 @@ photo-originals/
 *.heic
 *.HEIC
 tools/node_modules/
+originals/

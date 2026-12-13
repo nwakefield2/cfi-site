@@ -90,6 +90,7 @@ async function renderLibrary() {
                     <a class="view" href="${esc(l.href)}" target="_blank" rel="noopener">View slides ↗</a>
                     <a class="dl" href="${esc(l.href)}" download="${esc(l.file)}">Download</a>
                     ${l.handout ? `<a class="dl" href="${esc(l.handout)}" download="${esc(l.title)} - notes handout.pdf" title="PDF with each slide and its speaker notes">Notes PDF</a>` : ""}
+                    ${(l.extras || []).map((x) => `<a class="dl" href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("")}
                   </div>
                 </article>`).join("")}
             </div>

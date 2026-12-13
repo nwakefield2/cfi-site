@@ -1,5 +1,5 @@
 {
-  "count": 7,
+  "count": 8,
   "categories": [
     {
       "name": "Fundamentals of Instruction",
@@ -49,7 +49,24 @@
           "description": "The 1977 Cessna 172N's 14-volt system: alternator and battery, split master, contactors, buses, the ammeter, and POH procedures for electrical failures. ACS Area II, Task E.",
           "href": "lessons/02-private-pilot/02-C172N Electrical System.html",
           "file": "02-C172N Electrical System.html",
-          "sizeKB": 2223
+          "sizeKB": 2418,
+          "extras": [
+            {
+              "label": "Diagram and Notes",
+              "href": "lessons/Handouts/C172N Electrical System - Diagram and Notes.pdf",
+              "file": "C172N Electrical System - Diagram and Notes.pdf"
+            },
+            {
+              "label": "Quiz",
+              "href": "lessons/Handouts/C172N Electrical System - Quiz.pdf",
+              "file": "C172N Electrical System - Quiz.pdf"
+            },
+            {
+              "label": "Quiz Answer Key",
+              "href": "lessons/Handouts/C172N Electrical System - Quiz Answer Key.pdf",
+              "file": "C172N Electrical System - Quiz Answer Key.pdf"
+            }
+          ]
         },
         {
           "title": "Weather Briefings for Cross-Country Flying",
@@ -57,6 +74,18 @@
           "href": "lessons/02-private-pilot/05-Weather Briefings for Cross-Country Flying.html",
           "file": "05-Weather Briefings for Cross-Country Flying.html",
           "sizeKB": 863
+        }
+      ]
+    },
+    {
+      "name": "Commercial Pilot",
+      "lessons": [
+        {
+          "title": "Lazy Eights in the C172N",
+          "description": "Two linked 180\u00b0 turns where pitch, bank and airspeed never stop changing: key points, energy management, N733XD numbers, common errors, and stage-based standards up to the Commercial ACS. ACS Area IX, Task D.",
+          "href": "lessons/04-commercial-pilot/03-Lazy Eights in the C172N.html",
+          "file": "03-Lazy Eights in the C172N.html",
+          "sizeKB": 1921
         }
       ]
     }

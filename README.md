@@ -22,6 +22,9 @@ That's it. GitHub rebuilds the lesson list automatically, and the site updates i
 - **Notes PDF:** when the site is published, each lesson also gets a PDF handout: a small picture of
   every slide with its speaker notes beside it (like PowerPoint's notes pages). The lesson card shows
   a **Notes PDF** button. Nothing to do on your part; it comes from the speaker notes in the deck.
+- **Extra handouts (quizzes, worksheets, answer keys):** put the PDF in `lessons/Handouts/` and name it
+  `<lesson title> - <button label>.pdf`, e.g. `C172N Electrical System - Quiz.pdf`. It shows up as a
+  **Quiz** button on that lesson's card. The lesson title is the one shown on its card.
 - **New category:** make a new folder, e.g. `lessons/03-instrument/`. The folder name becomes
   the heading ("Instrument"). Leading numbers only set the order and are hidden.
 - Delete `lessons/01-fundamentals-of-instruction/01-sample-lesson.html` once you have real lessons.

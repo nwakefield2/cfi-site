@@ -74,6 +74,8 @@ def build_lessons() -> dict:
     descriptions = json.loads(desc_file.read_text(encoding="utf-8")) if desc_file.exists() else {}
     categories: dict[str, dict] = {}
     for f in sorted(LESSONS.rglob("*.html")):
+        if any(part.lower() == "handouts" for part in f.relative_to(LESSONS).parts[:-1]):
+            continue
         rel = f.relative_to(ROOT).as_posix()
         parts = f.relative_to(LESSONS).parts
         folder = parts[0] if len(parts) > 1 else "00-general"
@@ -88,7 +90,28 @@ def build_lessons() -> dict:
             "sizeKB": round(f.stat().st_size / 1024),
         })
     ordered = [categories[k] for k in sorted(categories)]
+    attach_handouts(ordered)
     return {"count": sum(len(c["lessons"]) for c in ordered), "categories": ordered}
+
+
+def attach_handouts(categories: list) -> None:
+    """Link PDFs in lessons/Handouts to their lesson.
+    Name them "<lesson title> - <button label>.pdf", e.g.
+    "C172N Electrical System - Quiz.pdf" adds a "Quiz" button to that lesson's card."""
+    folders = [d for d in LESSONS.iterdir() if d.is_dir() and d.name.lower() == "handouts"]
+    by_title = {l["title"].lower(): l for c in categories for l in c["lessons"]}
+    for folder in folders:
+        for f in sorted(folder.glob("*.pdf")):
+            title, sep, label = f.stem.rpartition(" - ")
+            lesson = by_title.get(title.strip().lower()) if sep else None
+            if lesson is None:
+                print(f"WARNING: handout not linked to a lesson (name it '<lesson title> - <label>.pdf'): {f.name}")
+                continue
+            lesson.setdefault("extras", []).append(
+                {"label": label.strip(), "href": f.relative_to(ROOT).as_posix(), "file": f.name})
+    for c in categories:  # answer keys after the handouts they answer
+        for l in c["lessons"]:
+            l.get("extras", []).sort(key=lambda x: ("key" in x["label"].lower(), x["label"]))
 
 
 def build_gallery() -> list:
