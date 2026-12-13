@@ -1,5 +1,5 @@
 {
-  "count": 2,
+  "count": 4,
   "categories": [
     {
       "name": "Fundamentals of Instruction",
@@ -16,7 +16,26 @@
           "description": "From course of training to a written lesson plan: backward design, performance-based objectives, teaching methods, and a 10-part template worked through for lazy eights. ACS Area I, Task C.",
           "href": "lessons/01-fundamentals-of-instruction/02-Planning Instruction and Lesson Plans.html",
           "file": "02-Planning Instruction and Lesson Plans.html",
-          "sizeKB": 919
+          "sizeKB": 918
+        }
+      ]
+    },
+    {
+      "name": "Private Pilot",
+      "lessons": [
+        {
+          "title": "Ground-Based Navigation",
+          "description": "Pilotage, dead reckoning, the ADF, and the VOR explained as a lighthouse, then flown on a real route from Stuart-Atkinson (8V2) to Norfolk. ACS Area II, Tasks H and I.",
+          "href": "lessons/02-private-pilot/01-Ground-Based Navigation.html",
+          "file": "01-Ground-Based Navigation.html",
+          "sizeKB": 15928
+        },
+        {
+          "title": "C172N Electrical System",
+          "description": "The 1977 Cessna 172N's 14-volt system: alternator and battery, split master, contactors, buses, the ammeter, and POH procedures for electrical failures. ACS Area II, Task E.",
+          "href": "lessons/02-private-pilot/02-C172N Electrical System.html",
+          "file": "02-C172N Electrical System.html",
+          "sizeKB": 2223
         }
       ]
     }

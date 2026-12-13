@@ -13,8 +13,9 @@ Plain HTML/CSS/JS with no framework. Hosted free on GitHub Pages.
 That's it. GitHub rebuilds the lesson list automatically, and the site updates in about a minute.
 
 - **Title** shown on the card comes from the deck's `<title>` tag.
-- **Card description** (optional): add this inside the deck's `<head>`:
-  `<meta name="description" content="Slow flight, power-off and power-on stalls per the PPL ACS">`
+- **Card description** (optional): add a line to `lessons/descriptions.json`, keyed by the file name:
+  `"03-Slow Flight and Stalls.html": "Slow flight, power-off and power-on stalls per the PPL ACS"`
+  (Stored separately so re-exporting a deck from Claude doesn't wipe it.)
 - **New category:** make a new folder, e.g. `lessons/03-instrument/`. The folder name becomes
   the heading ("Instrument"). Leading numbers only set the order and are hidden.
 - Delete `lessons/01-fundamentals-of-instruction/01-sample-lesson.html` once you have real lessons.

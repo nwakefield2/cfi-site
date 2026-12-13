@@ -12,8 +12,8 @@ Naming tips
   * Folder names become category names:  "02-private-pilot" -> "Private Pilot"
   * Leading numbers ("01-", "02_") only control order and are hidden.
   * A lesson's title comes from its <title> tag (or first <h1>).
-  * Optional, inside a lesson's <head>:
-        <meta name="description" content="One-line summary shown on the card">
+  * Card summaries live in lessons/descriptions.json, keyed by file name, so they
+    survive re-exporting a deck. (A <meta name="description"> in the deck also works.)
 """
 import html
 import json
@@ -69,6 +69,8 @@ def title_of(text: str, fallback: str) -> str:
 
 
 def build_lessons() -> dict:
+    desc_file = LESSONS / "descriptions.json"
+    descriptions = json.loads(desc_file.read_text(encoding="utf-8")) if desc_file.exists() else {}
     categories: dict[str, dict] = {}
     for f in sorted(LESSONS.rglob("*.html")):
         rel = f.relative_to(ROOT).as_posix()
@@ -79,7 +81,7 @@ def build_lessons() -> dict:
         cat = categories.setdefault(folder, {"name": cat_name, "lessons": []})
         cat["lessons"].append({
             "title": title_of(text, pretty(f.name)),
-            "description": meta(text, "description") or "",
+            "description": descriptions.get(f.name) or meta(text, "description") or "",
             "href": rel,
             "file": f.name,
             "sizeKB": round(f.stat().st_size / 1024),
