@@ -32,9 +32,18 @@ jobs:
         run: |
           mkdir _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' \
-                   --exclude 'build.py' --exclude 'README.md' --exclude '.gitkeep' ./ _site/
+                   --exclude 'build.py' --exclude 'README.md' --exclude '.gitkeep' --exclude 'tools' ./ _site/
       - name: Make lesson animations replay on each slide
         run: python build.py --inject _site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build notes-handout PDFs
+        continue-on-error: true   # if this fails, the site still publishes, just without PDF buttons
+        run: |
+          npm install --no-save --prefix tools playwright@1.66.0
+          npx --prefix tools playwright install --with-deps chromium
+          NODE_PATH=tools/node_modules node tools/handouts.js _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

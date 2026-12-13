@@ -89,6 +89,7 @@ async function renderLibrary() {
                   <div class="actions">
                     <a class="view" href="${esc(l.href)}" target="_blank" rel="noopener">View slides ↗</a>
                     <a class="dl" href="${esc(l.href)}" download="${esc(l.file)}">Download</a>
+                    ${l.handout ? `<a class="dl" href="${esc(l.handout)}" download="${esc(l.title)} - notes handout.pdf" title="PDF with each slide and its speaker notes">Notes PDF</a>` : ""}
                   </div>
                 </article>`).join("")}
             </div>

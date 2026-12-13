@@ -148,7 +148,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .lessons { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .lesson { display: flex; flex-direction: column; }
 .lesson p { flex: 1; }
-.lesson .actions { display: flex; gap: 8px; margin-top: 16px; }
+.lesson .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .lesson .actions a { font-size: .9rem; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; }
 .lesson .actions .view { background: var(--navy); color: #fff; }
 .lesson .actions .dl { border: 1px solid var(--line); color: var(--navy-2); }

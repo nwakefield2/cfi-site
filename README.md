@@ -19,6 +19,9 @@ That's it. GitHub rebuilds the lesson list automatically, and the site updates i
 - **Animations:** when the site is published, each deck gets a small script (`assets/deck-replay.js`)
   that replays a slide's animated drawings every time you go to that slide. Double-click a drawing
   to replay it. Your deck files themselves are not changed.
+- **Notes PDF:** when the site is published, each lesson also gets a PDF handout: a small picture of
+  every slide with its speaker notes beside it (like PowerPoint's notes pages). The lesson card shows
+  a **Notes PDF** button. Nothing to do on your part; it comes from the speaker notes in the deck.
 - **New category:** make a new folder, e.g. `lessons/03-instrument/`. The folder name becomes
   the heading ("Instrument"). Leading numbers only set the order and are hidden.
 - Delete `lessons/01-fundamentals-of-instruction/01-sample-lesson.html` once you have real lessons.
