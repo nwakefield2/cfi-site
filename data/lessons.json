@@ -1,5 +1,5 @@
 {
-  "count": 6,
+  "count": 7,
   "categories": [
     {
       "name": "Fundamentals of Instruction",
@@ -50,6 +50,13 @@
           "href": "lessons/02-private-pilot/02-C172N Electrical System.html",
           "file": "02-C172N Electrical System.html",
           "sizeKB": 2223
+        },
+        {
+          "title": "Weather Briefings for Cross-Country Flying",
+          "description": "Getting a Flight Service briefing in the standard order, reading METARs, TAFs, AIRMETs and winds aloft, and making a go/no-go call with a plan B for an 8V2 to Norfolk cross-country. ACS Area II.",
+          "href": "lessons/02-private-pilot/05-Weather Briefings for Cross-Country Flying.html",
+          "file": "05-Weather Briefings for Cross-Country Flying.html",
+          "sizeKB": 863
         }
       ]
     }
