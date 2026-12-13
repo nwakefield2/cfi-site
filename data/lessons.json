@@ -1,5 +1,5 @@
 {
-  "count": 4,
+  "count": 6,
   "categories": [
     {
       "name": "Fundamentals of Instruction",
@@ -17,6 +17,20 @@
           "href": "lessons/01-fundamentals-of-instruction/02-Planning Instruction and Lesson Plans.html",
           "file": "02-Planning Instruction and Lesson Plans.html",
           "sizeKB": 918
+        },
+        {
+          "title": "Human Factors in Learning",
+          "description": "What's going on inside the student: Maslow's needs, obstacles to learning, defense mechanisms, stress and anxiety, and the five hazardous attitudes with their antidotes. ACS Area I.",
+          "href": "lessons/01-fundamentals-of-instruction/03-Human Factors in Learning.html",
+          "file": "03-Human Factors in Learning.html",
+          "sizeKB": 845
+        },
+        {
+          "title": "Effective Communication",
+          "description": "Source, symbols and receiver, barriers to communication, and building understanding with the student through listening, questioning, and scaffolding. ACS Area I.",
+          "href": "lessons/01-fundamentals-of-instruction/04-Effective Communication.html",
+          "file": "04-Effective Communication.html",
+          "sizeKB": 842
         }
       ]
     },
