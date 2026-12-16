@@ -63,3 +63,9 @@ python3 -m http.server 8000   # then open http://localhost:8000
    | CNAME | cfi  | `<your-github-username>.github.io` |
 
 DNS can take a few minutes to a few hours to take effect.
+
+## Search engines
+Nothing to do when you add lessons. Each publish builds `sitemap.xml` and `robots.txt`, adds search and
+link-preview tags to every lesson deck, and notifies Bing and other IndexNow engines of the pages.
+The 32-character `.txt` file in the main folder is the IndexNow key; leave it in place.
+`images/social-card.jpg` is the picture shown when the site is shared in a text or post.

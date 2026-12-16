@@ -50,3 +50,9 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Tell search engines about changes (IndexNow, used by Bing, Yandex and others)
+        continue-on-error: true
+        run: |
+          KEY=$(basename "$(ls [0-9a-f]*.txt | head -1)" .txt)
+          python3 -c "import json,sys; print(json.dumps({'host':'cfi.2timothy2.org','key':sys.argv[1],'keyLocation':'https://cfi.2timothy2.org/'+sys.argv[1]+'.txt','urlList':open('_site/data/urls.txt').read().split()}))" "$KEY" > indexnow.json
+          curl -sS -o /dev/null -w "IndexNow: HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json; charset=utf-8" --data @indexnow.json

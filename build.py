@@ -18,6 +18,7 @@ Naming tips
 import html
 import json
 import re
+from urllib.parse import quote
 import sys
 from pathlib import Path
 
@@ -124,7 +125,9 @@ def build_gallery() -> list:
     ]
 
 
+SITE_URL = "https://cfi.2timothy2.org/"
 REPLAY_MARK = "<!-- deck-replay -->"
+SEO_MARK = "<!-- seo -->"
 
 
 def inject_replay(site_dir: Path) -> None:
@@ -144,9 +147,66 @@ def inject_replay(site_dir: Path) -> None:
     print(f"replay script added to {n} lesson(s)")
 
 
+def url_of(rel: str) -> str:
+    return SITE_URL + quote(rel)
+
+
+def add_seo(site_dir: Path) -> None:
+    """Search-engine extras, added to the copy GitHub publishes (_site):
+    a sitemap, robots.txt, search/link-preview tags in each lesson deck, and plain
+    links to every lesson inside lessons.html for crawlers that don't run JavaScript."""
+    data = json.loads((site_dir / "data" / "lessons.json").read_text(encoding="utf-8"))
+    lessons = [(c, l) for c in data["categories"] for l in c["lessons"]]
+
+    # Lesson decks: canonical URL, description, and link-preview tags
+    for c, l in lessons:
+        f = site_dir / l["href"]
+        text = f.read_text(encoding="utf-8", errors="ignore")
+        if SEO_MARK in text:
+            continue
+        e = lambda s: html.escape(s, quote=True)
+        desc = l["description"] or f"{l['title']}: a {c['name']} lesson from Nathan Wakefield, CFI."
+        tags = [SEO_MARK, f'<link rel="canonical" href="{e(url_of(l["href"]))}">']
+        if not meta(text, "description"):
+            tags.append(f'<meta name="description" content="{e(desc)}">')
+        tags += [
+            '<meta name="author" content="Nathan Wakefield, CFI">',
+            '<meta property="og:type" content="article">',
+            f'<meta property="og:title" content="{e(l["title"])}">',
+            f'<meta property="og:description" content="{e(desc)}">',
+            f'<meta property="og:url" content="{e(url_of(l["href"]))}">',
+            f'<meta property="og:image" content="{SITE_URL}images/social-card.jpg">',
+            '<meta name="twitter:card" content="summary_large_image">',
+        ]
+        i = text.lower().find("</head>")
+        if i != -1:
+            f.write_text(text[:i] + "\n".join(tags) + "\n" + text[i:], encoding="utf-8")
+
+    # Plain lesson links inside the library (site.js replaces them with the full cards)
+    lib = site_dir / "lessons.html"
+    page = lib.read_text(encoding="utf-8")
+    links = "".join(
+        f'<h2>{html.escape(c["name"])}</h2><ul>' + "".join(
+            f'<li><a href="{html.escape(l["href"])}">{html.escape(l["title"])}</a>: {html.escape(l["description"])}</li>'
+            for l in c["lessons"]) + "</ul>"
+        for c in data["categories"])
+    page = page.replace('<div id="library"></div>', f'<div id="library">{links}</div>', 1)
+    lib.write_text(page, encoding="utf-8")
+
+    # Sitemap and robots.txt
+    urls = [SITE_URL, SITE_URL + "lessons.html"] + [url_of(l["href"]) for _, l in lessons]
+    (site_dir / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (site_dir / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
+    (site_dir / "data" / "urls.txt").write_text("\n".join(urls) + "\n", encoding="utf-8")
+    print(f"seo: sitemap with {len(urls)} pages")
+
+
 def main() -> None:
     if len(sys.argv) == 3 and sys.argv[1] == "--inject":
         inject_replay(Path(sys.argv[2]))
+        add_seo(Path(sys.argv[2]))
         return
     DATA.mkdir(exist_ok=True)
     lessons = build_lessons()
