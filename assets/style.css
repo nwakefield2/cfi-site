@@ -146,6 +146,8 @@ summary { cursor: pointer; font-weight: 600; color: var(--navy-2); padding: 12px
 
 /* Lessons teaser */
 .teaser { display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; }
+.teaser > div:first-child { flex: 1 1 320px; max-width: 680px; }
+.open-note { margin: 18px 0 0; padding-left: 16px; border-left: 3px solid var(--amber); }
 .stat { font-size: 3rem; font-weight: 800; color: var(--navy); line-height: 1; }
 
 /* Contact */
