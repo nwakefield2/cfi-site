@@ -67,6 +67,10 @@ async function renderLibrary() {
     return;
   }
 
+  // Student lessons first; Fundamentals of Instruction is for people training to be instructors
+  const forInstructors = (c) => c.name === "Fundamentals of Instruction";
+  data.categories.sort((a, b) => forInstructors(a) - forInstructors(b));
+
   let active = "All";
   const names = ["All", ...data.categories.map((c) => c.name)];
   chips.innerHTML = names.map((n) => `<button class="chip${n === active ? " on" : ""}" data-cat="${esc(n)}">${esc(n)}</button>`).join("");
@@ -80,7 +84,7 @@ async function renderLibrary() {
         if (!items.length) return "";
         return `
           <div class="cat">
-            <h2>${esc(c.name)} <small>${items.length} lesson${items.length === 1 ? "" : "s"}</small></h2>
+            <h2>${esc(c.name)} <small>${items.length} lesson${items.length === 1 ? "" : "s"}${forInstructors(c) ? " · for instructor candidates" : ""}</small></h2>
             <div class="lessons">
               ${items.map((l) => `
                 <article class="card lesson">
