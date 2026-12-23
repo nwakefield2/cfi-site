@@ -15,6 +15,7 @@ Naming tips
   * Card summaries live in lessons/descriptions.json, keyed by file name, so they
     survive re-exporting a deck. (A <meta name="description"> in the deck also works.)
 """
+import hashlib
 import html
 import json
 import re
@@ -147,6 +148,18 @@ def inject_replay(site_dir: Path) -> None:
     print(f"replay script added to {n} lesson(s)")
 
 
+def version_assets(site_dir: Path) -> None:
+    """Tag the stylesheet and script links with a short code that changes when the file does,
+    so returning visitors never see a new page with an old, saved stylesheet."""
+    for page in ("index.html", "lessons.html"):
+        f = site_dir / page
+        text = f.read_text(encoding="utf-8")
+        for asset in ("assets/style.css", "assets/site.js"):
+            code = hashlib.sha256((site_dir / asset).read_bytes()).hexdigest()[:10]
+            text = text.replace(f'"{asset}"', f'"{asset}?v={code}"')
+        f.write_text(text, encoding="utf-8")
+
+
 def url_of(rel: str) -> str:
     return SITE_URL + quote(rel)
 
@@ -207,6 +220,7 @@ def main() -> None:
     if len(sys.argv) == 3 and sys.argv[1] == "--inject":
         inject_replay(Path(sys.argv[2]))
         add_seo(Path(sys.argv[2]))
+        version_assets(Path(sys.argv[2]))
         return
     DATA.mkdir(exist_ok=True)
     lessons = build_lessons()
