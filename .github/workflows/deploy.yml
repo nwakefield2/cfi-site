@@ -31,7 +31,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' \
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude '_courses' \
                    --exclude 'build.py' --exclude 'README.md' --exclude '.gitkeep' --exclude 'tools' ./ _site/
       - name: Make lesson animations replay on each slide
         run: python build.py --inject _site

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Free Flight Training Lesson Plans &amp; Slides · Nathan Wakefield, CFI</title>
-  <meta name="description" content="Free flight instructor lesson plans and briefing slides: fundamentals of instruction, navigation, aircraft systems, weather, and commercial maneuvers, with notes handouts and quizzes.">
+  <title>Free Flight Training Courses, Syllabi &amp; Lesson Slides · Nathan Wakefield, CFI</title>
+  <meta name="description" content="Free flight training courses with full syllabi and lesson slides: Private Pilot, Commercial Pilot, Instrument Rating, Fundamentals of Instruction, and a Flying Companion course for spouses and friends of pilots.">
   <link rel="canonical" href="https://cfi.2timothy2.org/lessons.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nathan Wakefield, CFI">
-  <meta property="og:title" content="Free Flight Training Lesson Plans &amp; Slides">
-  <meta property="og:description" content="Briefing slides, notes handouts, and quizzes from Nathan Wakefield, CFI, in Lincoln, Nebraska.">
+  <meta property="og:title" content="Free Flight Training Courses, Syllabi &amp; Lesson Slides">
+  <meta property="og:description" content="Complete course syllabi and lesson slides from Nathan Wakefield, CFI, in Lincoln, Nebraska.">
   <meta property="og:url" content="https://cfi.2timothy2.org/lessons.html">
   <meta property="og:image" content="https://cfi.2timothy2.org/images/social-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -25,9 +25,9 @@
       N. Wakefield, CFI
     </a>
     <ul>
-      <li class="hide-sm"><a href="index.html#about">About</a></li>
       <li><a href="index.html#services">Training</a></li>
-      <li><a href="lessons.html" class="active">Lessons</a></li>
+      <li class="hide-sm"><a href="index.html#about">About</a></li>
+      <li><a href="lessons.html" class="active">Courses</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
   </div>
@@ -35,17 +35,20 @@
 
 <header class="page-head">
   <div class="wrap">
-    <p class="eyebrow" style="color:var(--amber)">Lesson library</p>
-    <h1>Lesson plans &amp; slides</h1>
-    <p>Briefing slides I use with students. Open any lesson in your browser (arrow keys usually advance the slides) or download it to keep.</p>
+    <p class="eyebrow">Free courses and lessons</p>
+    <h1>Pick a course</h1>
+    <p>Free slides for every lesson, with a full syllabus for each pilot course. Open them in your browser, or download them to study offline.</p>
   </div>
 </header>
 
 <main class="wrap" style="padding-bottom:70px">
+  <div class="grid courses" id="courses"></div>
+
+  <h2 class="find" id="find">Find a lesson</h2>
   <div class="toolbar">
-    <input id="search" type="search" placeholder="Search lessons, e.g. weather, VOR, electrical…" aria-label="Search lessons">
+    <input id="search" type="search" placeholder="Try stalls, weather, or VOR" aria-label="Search all lessons">
   </div>
-  <div class="toolbar" id="chips" style="margin-top:0"></div>
+  <p id="search-status" role="status"></p>
   <div id="library"></div>
 
   <section class="license" id="license" aria-labelledby="license-title">

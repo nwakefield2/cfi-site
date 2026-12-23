@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commercial Instrument Training</title>
+<meta name="description" content="Lesson 2.2. Ten hours to keep the scan alive and the passengers comfortable.">
+<meta name="lesson-category" content="Commercial Pilot Flight Lessons">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+<style>
+:root {
+  --ink: #14202e;
+  --paper: #f4f5f0;
+  --card: #fbfbf8;
+  --panel: #0f1c2b;
+  --panel2: #18293c;
+  --soft: #4a5563;
+  --line: #d3d8d0;
+  --alt: #c2570c;
+  --bat: #1f5fc4;
+  --ctl: #0b7a6e;
+  --amber: #f0a43a;
+  --onDark: #eef1ea;
+  --softDark: #b8c4cf;
+}
+section {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Barlow', Arial, sans-serif;
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section h1, section h2, section h3 {
+  font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 0;
+}
+section h1 { font-size: 132px; }
+section h2 { font-size: 72px; }
+section h3 { font-size: 44px; }
+section p, section li { font-size: 32px; line-height: 1.35; margin: 0; }
+section ul, section ol { margin: 0; padding-left: 40px; display: flex; flex-direction: column; gap: 14px; }
+.dark { background: var(--panel); color: var(--onDark); }
+.dark .soft { color: var(--softDark); }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--ctl); }
+.dark .eyebrow { color: var(--amber); }
+.soft { color: var(--soft); }
+.small { font-size: 26px; }
+.lede { font-size: 36px; color: var(--soft); max-width: 1400px; }
+.head { display: flex; flex-direction: column; gap: 16px; }
+.cards { display: flex; gap: 32px; }
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; }
+.card.alt { border-top: 10px solid var(--alt); }
+.card.bat { border-top: 10px solid var(--bat); }
+.card.ctl { border-top: 10px solid var(--ctl); }
+.dark .card { background: var(--panel2); border-color: #2c4157; }
+.big { font-family: 'Barlow Condensed', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1; }
+.c-alt { color: var(--alt); }
+.c-bat { color: var(--bat); }
+.c-ctl { color: var(--ctl); }
+.c-amber { color: var(--amber); }
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl th { font-size: 24px; letter-spacing: 2px; text-transform: uppercase; text-align: left; color: var(--soft); padding: 12px 20px; border-bottom: 3px solid var(--ink); }
+.tbl td { font-size: 28px; line-height: 1.3; padding: 16px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--soft); letter-spacing: 1px; }
+.dark .foot { color: var(--softDark); }
+.row { display: flex; gap: 56px; align-items: flex-start; }
+.steps { display: flex; flex-direction: column; gap: 20px; }
+.step { display: flex; gap: 24px; align-items: baseline; }
+.num { font-family: 'Barlow Condensed', Arial, sans-serif; font-size: 44px; font-weight: 700; color: var(--ctl); min-width: 44px; }
+.dark .num { color: var(--amber); }
+.callout { background: #e6efe9; border-left: 8px solid var(--ctl); padding: 24px 32px; border-radius: 6px; }
+.warn { background: #fbeadc; border-left: 8px solid var(--alt); padding: 24px 32px; border-radius: 6px; }
+.figwrap { position: relative; }
+.lbl { position: absolute; font-size: 26px; font-weight: 600; line-height: 1.2; }
+.imgbox { background: #ffffff; border: 2px solid var(--line); border-radius: 12px; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity .4s; }
+.night { background: #0c1a2a; color: var(--onDark); }
+.night .eyebrow { color: var(--amber); }
+.night .soft, .night .lede { color: var(--softDark); }
+.night .foot { color: var(--softDark); }
+.night .card { background: #142638; border-color: #2c4157; }
+.night .num { color: var(--amber); }
+.night .tbl th { color: var(--softDark); border-bottom-color: var(--onDark); }
+.night .tbl td { border-bottom-color: #2c4157; }
+.lbl.on { color: var(--onDark); }
+.lbl.am { color: var(--amber); }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+.stagger > * { animation: rise .55s ease-out both; }
+.stagger > *:nth-child(2) { animation-delay: .15s; }
+.stagger > *:nth-child(3) { animation-delay: .3s; }
+.stagger > *:nth-child(4) { animation-delay: .45s; }
+.stagger > *:nth-child(5) { animation-delay: .6s; }
+.stagger > *:nth-child(6) { animation-delay: .75s; }
+.sky { background: #0e2236; color: var(--onDark); }
+.sky .eyebrow { color: var(--amber); }
+.sky .soft, .sky .lede, .sky .foot { color: var(--softDark); }
+.sky .card { background: #16304a; border-color: #2c4a66; }
+.sky .num { color: var(--amber); }
+.tbl.tight td { font-size: 26px; padding: 10px 16px; }
+.antidote { animation: rise .6s ease-out .9s both; }
+.code { font-family: 'Courier New', Courier, monospace; font-size: 40px; font-weight: 700; background: #0e2236; color: #f0a43a; padding: 20px 32px; border-radius: 10px; letter-spacing: 1px; }
+.code.sm { font-size: 32px; }
+.funnel { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.funnel > div { border-radius: 12px; padding: 22px 36px; display: flex; gap: 32px; align-items: baseline; color: #eef1ea; }
+.funnel h3 { color: #eef1ea; width: 220px; flex: none; }
+
+.tbl.roomy td { font-size: 32px; padding: 20px 20px; }
+
+html,body{margin:0;background:#0b1622}
+.deck-slide{position:relative}
+.deck-fit{position:relative;overflow:hidden;margin:0 auto}
+.deck-scaler{width:1920px;height:1080px;transform-origin:0 0}
+.deck-scaler>section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden}
+.deck-scaler *{box-sizing:border-box}
+section b{font-weight:700}
+body.present .deck-slide[data-off]{display:none}
+body.present main{height:100vh;display:flex;align-items:center;justify-content:center}
+body.scroll .deck-slide{margin:0 0 10px}
+.deck-ui{position:fixed;right:14px;bottom:12px;display:flex;gap:6px;align-items:center;font:600 14px Barlow,Arial,sans-serif;color:#eef1ea;background:rgba(11,22,34,.78);border-radius:8px;padding:4px 6px;opacity:.35;transition:opacity .2s;z-index:5}
+.deck-ui:hover,.deck-ui:focus-within{opacity:1}
+.deck-ui[hidden],.deck-notes[hidden]{display:none}
+.deck-ui button{font:inherit;color:inherit;background:none;border:0;padding:8px 10px;border-radius:6px;cursor:pointer}
+.deck-ui button:hover,.deck-ui button:focus-visible{background:#24507d}
+.deck-notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:#fbfbf8;color:#14202e;font:17px/1.5 Barlow,Arial,sans-serif;padding:18px 24px 26px;white-space:pre-line;z-index:4;border-top:4px solid #f0a43a}
+@media print{@page{size:1920px 1080px;margin:0}body.present main{display:block;height:auto}.deck-slide,body.present .deck-slide[data-off]{display:block!important;break-after:page;margin:0!important;width:1920px!important;height:1080px!important}.deck-fit{width:1920px!important;height:1080px!important}.deck-scaler{transform:none!important}.deck-ui,.deck-notes{display:none!important}.deck-scaler *{animation:none!important;opacity:1}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (prefers-reduced-motion:reduce){.deck-scaler *{animation:none!important}}
+
+</style>
+</head>
+<body>
+<main>
+<div class="deck-slide" id="1" role="group" aria-roledescription="slide" aria-label="Slide 1 of 11" data-label="Commercial Instrument Training" data-speaker-notes="Attention-getter: ask “What would a paying passenger notice first about your instrument flying?” Let the learner answer before you say anything.
+
+A strong answer: Smoothness. They feel every correction you could have made smaller.
+
+Numbers in this lesson are for a typical 172S. Use the POH and placards for the airplane you will fly."><div class="deck-fit"><div class="deck-scaler"><section id="c-f2-2-cover" class="sky" style="justify-content:flex-end; gap:28px">
+<img alt="Animated diagram: Commercial Instrument Training" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTAwMCA1NjAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjU2MCI+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTUwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iMTUwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iODAwIiBjeT0iMTUwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iNDEwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iNDEwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iODAwIiBjeT0iNDEwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGxpbmUgeDE9IjIwMCIgeTE9IjE1MCIgeDI9IjI1MCIgeTI9IjkwIiBzdHJva2U9IiNmMGE0M2EiIHN0cm9rZS13aWR0aD0iNiIvPjxsaW5lIHgxPSIxMTAiIHkxPSIxNTAiIHgyPSIyOTAiIHkyPSIxNTAiIHN0cm9rZT0iIzRmNmY4ZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PGxpbmUgeDE9IjQxMCIgeTE9IjE1MCIgeDI9IjU5MCIgeTI9IjE1MCIgc3Ryb2tlPSIjN2ZiM2ZmIiBzdHJva2Utd2lkdGg9IjUiLz48bGluZSB4MT0iNDcwIiB5MT0iMTY1IiB4Mj0iNTMwIiB5Mj0iMTY1IiBzdHJva2U9IiNmMGE0M2EiIHN0cm9rZS13aWR0aD0iNiIvPjxsaW5lIHgxPSI4MDAiIHkxPSIxNTAiIHgyPSI4MDAiIHkyPSI4MCIgc3Ryb2tlPSIjZjBhNDNhIiBzdHJva2Utd2lkdGg9IjYiLz48bGluZSB4MT0iMTMwIiB5MT0iNDMwIiB4Mj0iMjcwIiB5Mj0iMzkwIiBzdHJva2U9IiNmMGE0M2EiIHN0cm9rZS13aWR0aD0iNiIvPjxsaW5lIHgxPSI1MDAiIHkxPSI0MTAiIHgyPSI1MDAiIHkyPSIzMzAiIHN0cm9rZT0iI2YwYTQzYSIgc3Ryb2tlLXdpZHRoPSI2Ii8+PGxpbmUgeDE9IjgwMCIgeTE9IjQxMCIgeDI9IjcyMCIgeTI9IjQxMCIgc3Ryb2tlPSIjZjBhNDNhIiBzdHJva2Utd2lkdGg9IjYiLz48L3N2Zz4=" data-still="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTAwMCA1NjAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjU2MCI+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTUwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iMTUwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iODAwIiBjeT0iMTUwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iNDEwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iNDEwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iODAwIiBjeT0iNDEwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGxpbmUgeDE9IjIwMCIgeTE9IjE1MCIgeDI9IjI1MCIgeTI9IjkwIiBzdHJva2U9IiNmMGE0M2EiIHN0cm9rZS13aWR0aD0iNiIvPjxsaW5lIHgxPSIxMTAiIHkxPSIxNTAiIHgyPSIyOTAiIHkyPSIxNTAiIHN0cm9rZT0iIzRmNmY4ZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PGxpbmUgeDE9IjQxMCIgeTE9IjE1MCIgeDI9IjU5MCIgeTI9IjE1MCIgc3Ryb2tlPSIjN2ZiM2ZmIiBzdHJva2Utd2lkdGg9IjUiLz48bGluZSB4MT0iNDcwIiB5MT0iMTY1IiB4Mj0iNTMwIiB5Mj0iMTY1IiBzdHJva2U9IiNmMGE0M2EiIHN0cm9rZS13aWR0aD0iNiIvPjxsaW5lIHgxPSI4MDAiIHkxPSIxNTAiIHgyPSI4MDAiIHkyPSI4MCIgc3Ryb2tlPSIjZjBhNDNhIiBzdHJva2Utd2lkdGg9IjYiLz48bGluZSB4MT0iMTMwIiB5MT0iNDMwIiB4Mj0iMjcwIiB5Mj0iMzkwIiBzdHJva2U9IiNmMGE0M2EiIHN0cm9rZS13aWR0aD0iNiIvPjxsaW5lIHgxPSI1MDAiIHkxPSI0MTAiIHgyPSI1MDAiIHkyPSIzMzAiIHN0cm9rZT0iI2YwYTQzYSIgc3Ryb2tlLXdpZHRoPSI2Ii8+PGxpbmUgeDE9IjgwMCIgeTE9IjQxMCIgeDI9IjcyMCIgeTI9IjQxMCIgc3Ryb2tlPSIjZjBhNDNhIiBzdHJva2Utd2lkdGg9IjYiLz48L3N2Zz4=" style="position:absolute; left:1040px; top:72px; width:760px; height:426px;display:block">
+<p class="eyebrow">Commercial flight lesson 2.2 · 10 flight total</p>
+<h1 style="font-size:112px">Commercial Instrument Training</h1>
+<p class="lede" style="max-width:1300px">Ten hours to keep the scan alive and the passengers comfortable.</p>
+<p class="foot">Generic Cessna 172 · Always use the POH for the airplane you fly</p>
+</section>
+</div></div></div>
+<div class="deck-slide" id="2" role="group" aria-roledescription="slide" aria-label="Slide 2 of 11" data-label="Objective" data-speaker-notes="Introduction. Attention: the cover question. Motivation: the hours are required, and for instrument pilots they’re the best proficiency work you’ll do all year. Overview: the four cards are the roadmap.
+
+The criteria are end-of-block criteria. On a first exposure, accept larger tolerances and help from the instructor; the learner can do more with you today than alone, and the numbers tighten as the help fades."><div class="deck-fit"><div class="deck-scaler"><section id="c-f2-2-goal" style="gap:32px">
+<div class="head">
+<p class="eyebrow">Lesson objective · behavior, conditions, criteria</p>
+<h2>What the learner will be able to do</h2>
+</div>
+<div class="callout" style="display:flex; flex-direction:column; gap:10px">
+<div style="display:flex; gap:32px; align-items:baseline"><p style="width:200px; flex:none"><b class="c-ctl">Behavior</b></p><p class="small" style="font-size:28px">The learner will fly attitude instruments, partial panel, unusual attitudes and navigation tracking to a commercial level of smoothness.</p></div>
+<div style="display:flex; gap:32px; align-items:baseline"><p style="width:200px; flex:none"><b class="c-ctl">Conditions</b></p><p class="small" style="font-size:28px">Dual, view-limiting device; at least 5 of the 10 hours in a single-engine airplane.</p></div>
+<div style="display:flex; gap:32px; align-items:baseline"><p style="width:200px; flex:none"><b class="c-ctl">Criteria</b></p><p class="small" style="font-size:28px">±100 feet, ±10°, ±10 knots without visible corrections; partial panel within the same limits after two minutes.</p></div>
+<div style="display:flex; gap:32px; align-items:baseline"><p style="width:200px; flex:none"><b class="c-ctl">Assessment</b></p><p class="small" style="font-size:28px">Passenger test: a cup of water on the glareshield, plus the rubric.</p></div>
+</div>
+<div class="cards stagger" style="gap:24px">
+<div class="card ctl" style="padding:24px 28px; gap:8px"><div style="display:flex; gap:16px; align-items:baseline"><p class="num">1</p><h3 style="font-size:38px">Rule</h3></div><p class="small">What counts</p></div>
+<div class="card ctl" style="padding:24px 28px; gap:8px"><div style="display:flex; gap:16px; align-items:baseline"><p class="num">2</p><h3 style="font-size:38px">Smooth</h3></div><p class="small">Half corrections</p></div>
+<div class="card ctl" style="padding:24px 28px; gap:8px"><div style="display:flex; gap:16px; align-items:baseline"><p class="num">3</p><h3 style="font-size:38px">Failures</h3></div><p class="small">Partial panel</p></div>
+<div class="card ctl" style="padding:24px 28px; gap:8px"><div style="display:flex; gap:16px; align-items:baseline"><p class="num">4</p><h3 style="font-size:38px">Use</h3></div><p class="small">On real trips</p></div>
+</div>
+<p class="foot">FAA-S-ACS-7B · 14 CFR 61.129(a)(3)(i) · Stage II</p>
+</section>
+</div></div></div>
+<div class="deck-slide" id="3" role="group" aria-roledescription="slide" aria-label="Slide 3 of 11" data-label="Lesson plan" data-speaker-notes="Flight method: demonstration-performance. Explain on the ground, demonstrate in the air, let the learner perform while you coach, then go quiet and evaluate. Brief the positive three-step exchange of flight controls every time."><div class="deck-fit"><div class="deck-scaler"><section id="c-f2-2-plan" style="gap:32px">
+<div class="head">
+<p class="eyebrow">How this lesson runs · 10 flight total</p>
+<h2>Who does what, step by step</h2>
+</div>
+<table class="tbl tight">
+<tr><th>Phase</th><th>Instructor actions</th><th>Student actions</th></tr>
+<tr><td><b>Introduce · 5 min</b></td><td>Asks the cover question; states the objective</td><td>Answers; restates the objective in their own words</td></tr>
+<tr><td><b>Brief · 15 min</b></td><td>Checks what’s still needed</td><td>Shows logbook totals</td></tr>
+<tr><td><b>Control · 60 min</b></td><td>Adds failures quietly</td><td>Flies smoothly, notices</td></tr>
+<tr><td><b>Navigation · 45 min</b></td><td>Gives courses and approaches</td><td>Tracks and briefs</td></tr>
+<tr><td><b>Assess · 10 min</b></td><td>Listens first, then grades the rubric</td><td>Self-assesses first, then answers the oral questions</td></tr>
+</table>
+<p class="soft small"><b>Equipment:</b> checklist, POH, model airplane, headset. <b>Weather alternative:</b> approved training device for part of it, or real clearances in benign cloud.</p>
+<p class="foot">Demonstration-performance: explain, demonstrate, perform, supervise, evaluate</p>
+</section>
+</div></div></div>
+<div class="deck-slide" id="4" role="group" aria-roledescription="slide" aria-label="Slide 4 of 11" data-label="61.129(a)(3)(i)" data-speaker-notes="This is training for the commercial rule, given by an instructor with a view-limiting device. Time spent only getting an instrument rating may count if the content matches. Check the entries now."><div class="deck-fit"><div class="deck-scaler"><section id="c-f2-2-s1" style="gap:32px">
+<div class="head">
+<p class="eyebrow">What the rule covers</p>
+<h2>61.129(a)(3)(i)</h2>
+</div>
+<table class="tbl tight">
+<tr><th>Item</th><th>In this lesson</th></tr>
+<tr><td><b>10 hours with a view-limiting device</b></td><td>Logged as training</td></tr>
+<tr><td><b>Attitude instrument flying</b></td><td>Every flight</td></tr>
+<tr><td><b>Partial panel</b></td><td>Every other flight</td></tr>
+<tr><td><b>Recovery from unusual attitudes</b></td><td>Each flight, two</td></tr>
+<tr><td><b>Intercepting and tracking navigation systems</b></td><td>Each flight</td></tr>
+<tr><td><b>5 of the 10 in a single</b></td><td>This airplane</td></tr>
+</table>
+</section>
+</div></div></div>
+<div class="deck-slide" id="5" role="group" aria-roledescription="slide" aria-label="Slide 5 of 11" data-label="Three habits" data-speaker-notes="Put a cup of water on the panel in your mind. Ask, “Would a passenger have noticed that turn?” Smooth is what clients pay for, and it also makes the numbers easier."><div class="deck-fit"><div class="deck-scaler"><section id="c-f2-2-s2" style="gap:32px">
+<div class="head">
+<p class="eyebrow">Smoother</p>
+<h2>Three habits</h2>
+</div>
+<div class="row" style="gap:64px">
+<div class="steps stagger" style="flex:1; gap:18px">
+<div class="step"><p class="num">1</p><p style="font-size:34px">Change pitch by half of what you think.</p></div>
+<div class="step"><p class="num">2</p><p style="font-size:34px">Take five seconds to roll into a bank.</p></div>
+<div class="step"><p class="num">3</p><p style="font-size:34px">Trim before each change is finished.</p></div>
+<div class="step"><p class="num">4</p><p style="font-size:34px">Announce it to passengers: “A turn to the left.”</p></div>
+<div class="step"><p class="num">5</p><p style="font-size:34px">Descend at 400 to 500 feet per minute. Ears will thank you.</p></div>
+</div>
+</div>
+</section>
+</div></div></div>
+<div class="deck-slide" id="6" role="group" aria-roledescription="slide" aria-label="Slide 6 of 11" data-label="Quietly" data-speaker-notes="Do it without a word. Time how long the learner takes to notice. Afterward ask, “What was the first clue?” so they look for it sooner."><div class="deck-fit"><div class="deck-scaler"><section id="c-f2-2-s3" class="sky" style="gap:32px">
+<div class="head">
+<p class="eyebrow">Fail something every time</p>
+<h2>Quietly</h2>
+</div>
+<div class="row" style="gap:56px">
+<div class="figwrap" style="width:1000px; height:560px; flex:none">
+<img alt="Quietly" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTAwMCA1NjAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjU2MCI+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTUwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iMTUwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iODAwIiBjeT0iMTUwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iNDEwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iNDEwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iODAwIiBjeT0iNDEwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGxpbmUgeDE9IjIwMCIgeTE9IjE1MCIgeDI9IjI1MCIgeTI9IjkwIiBzdHJva2U9IiNmMGE0M2EiIHN0cm9rZS13aWR0aD0iNiIvPjxsaW5lIHgxPSIxMTAiIHkxPSIxNTAiIHgyPSIyOTAiIHkyPSIxNTAiIHN0cm9rZT0iIzRmNmY4ZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PGxpbmUgeDE9IjQxMCIgeTE9IjE1MCIgeDI9IjU5MCIgeTI9IjE1MCIgc3Ryb2tlPSIjN2ZiM2ZmIiBzdHJva2Utd2lkdGg9IjUiLz48bGluZSB4MT0iNDcwIiB5MT0iMTY1IiB4Mj0iNTMwIiB5Mj0iMTY1IiBzdHJva2U9IiNmMGE0M2EiIHN0cm9rZS13aWR0aD0iNiIvPjxsaW5lIHgxPSI4MDAiIHkxPSIxNTAiIHgyPSI4MDAiIHkyPSI4MCIgc3Ryb2tlPSIjZjBhNDNhIiBzdHJva2Utd2lkdGg9IjYiLz48bGluZSB4MT0iMTMwIiB5MT0iNDMwIiB4Mj0iMjcwIiB5Mj0iMzkwIiBzdHJva2U9IiNmMGE0M2EiIHN0cm9rZS13aWR0aD0iNiIvPjxsaW5lIHgxPSI1MDAiIHkxPSI0MTAiIHgyPSI1MDAiIHkyPSIzMzAiIHN0cm9rZT0iI2YwYTQzYSIgc3Ryb2tlLXdpZHRoPSI2Ii8+PGxpbmUgeDE9IjgwMCIgeTE9IjQxMCIgeDI9IjcyMCIgeTI9IjQxMCIgc3Ryb2tlPSIjZjBhNDNhIiBzdHJva2Utd2lkdGg9IjYiLz48bGluZSB4MT0iNDE1IiB5MT0iNjUiIHgyPSI1ODUiIHkyPSIyMzUiIHN0cm9rZT0iI2ZmNmI1ZSIgc3Ryb2tlLXdpZHRoPSIxMiIvPjxsaW5lIHgxPSI1ODUiIHkxPSI2NSIgeDI9IjQxNSIgeTI9IjIzNSIgc3Ryb2tlPSIjZmY2YjVlIiBzdHJva2Utd2lkdGg9IjEyIi8+PGxpbmUgeDE9IjQxNSIgeTE9IjMyNSIgeDI9IjU4NSIgeTI9IjQ5NSIgc3Ryb2tlPSIjZmY2YjVlIiBzdHJva2Utd2lkdGg9IjEyIi8+PGxpbmUgeDE9IjU4NSIgeTE9IjMyNSIgeDI9IjQxNSIgeTI9IjQ5NSIgc3Ryb2tlPSIjZmY2YjVlIiBzdHJva2Utd2lkdGg9IjEyIi8+PC9zdmc+" data-still="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTAwMCA1NjAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjU2MCI+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTUwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iMTUwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iODAwIiBjeT0iMTUwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iNDEwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iNDEwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGNpcmNsZSBjeD0iODAwIiBjeT0iNDEwIiByPSIxMDAiIGZpbGw9IiMxNjMwNGEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGxpbmUgeDE9IjIwMCIgeTE9IjE1MCIgeDI9IjI1MCIgeTI9IjkwIiBzdHJva2U9IiNmMGE0M2EiIHN0cm9rZS13aWR0aD0iNiIvPjxsaW5lIHgxPSIxMTAiIHkxPSIxNTAiIHgyPSIyOTAiIHkyPSIxNTAiIHN0cm9rZT0iIzRmNmY4ZiIgc3Ryb2tlLXdpZHRoPSIzIi8+PGxpbmUgeDE9IjQxMCIgeTE9IjE1MCIgeDI9IjU5MCIgeTI9IjE1MCIgc3Ryb2tlPSIjN2ZiM2ZmIiBzdHJva2Utd2lkdGg9IjUiLz48bGluZSB4MT0iNDcwIiB5MT0iMTY1IiB4Mj0iNTMwIiB5Mj0iMTY1IiBzdHJva2U9IiNmMGE0M2EiIHN0cm9rZS13aWR0aD0iNiIvPjxsaW5lIHgxPSI4MDAiIHkxPSIxNTAiIHgyPSI4MDAiIHkyPSI4MCIgc3Ryb2tlPSIjZjBhNDNhIiBzdHJva2Utd2lkdGg9IjYiLz48bGluZSB4MT0iMTMwIiB5MT0iNDMwIiB4Mj0iMjcwIiB5Mj0iMzkwIiBzdHJva2U9IiNmMGE0M2EiIHN0cm9rZS13aWR0aD0iNiIvPjxsaW5lIHgxPSI1MDAiIHkxPSI0MTAiIHgyPSI1MDAiIHkyPSIzMzAiIHN0cm9rZT0iI2YwYTQzYSIgc3Ryb2tlLXdpZHRoPSI2Ii8+PGxpbmUgeDE9IjgwMCIgeTE9IjQxMCIgeDI9IjcyMCIgeTI9IjQxMCIgc3Ryb2tlPSIjZjBhNDNhIiBzdHJva2Utd2lkdGg9IjYiLz48bGluZSB4MT0iNDE1IiB5MT0iNjUiIHgyPSI1ODUiIHkyPSIyMzUiIHN0cm9rZT0iI2ZmNmI1ZSIgc3Ryb2tlLXdpZHRoPSIxMiIvPjxsaW5lIHgxPSI1ODUiIHkxPSI2NSIgeDI9IjQxNSIgeTI9IjIzNSIgc3Ryb2tlPSIjZmY2YjVlIiBzdHJva2Utd2lkdGg9IjEyIi8+PGxpbmUgeDE9IjQxNSIgeTE9IjMyNSIgeDI9IjU4NSIgeTI9IjQ5NSIgc3Ryb2tlPSIjZmY2YjVlIiBzdHJva2Utd2lkdGg9IjEyIi8+PGxpbmUgeDE9IjU4NSIgeTE9IjMyNSIgeDI9IjQxNSIgeTI9IjQ5NSIgc3Ryb2tlPSIjZmY2YjVlIiBzdHJva2Utd2lkdGg9IjEyIi8+PC9zdmc+" style="position:absolute; left:0; top:0; width:1000px; height:560px;display:block">
+<p class="lbl on" style="left:90px; top:254px; width:220px;text-align:center">Airspeed</p>
+<p class="lbl on" style="left:390px; top:254px; width:220px;text-align:center">Attitude</p>
+<p class="lbl on" style="left:690px; top:254px; width:220px;text-align:center">Altimeter</p>
+<p class="lbl on" style="left:90px; top:514px; width:220px;text-align:center">Turn coordinator</p>
+<p class="lbl on" style="left:390px; top:514px; width:220px;text-align:center">Heading</p>
+<p class="lbl on" style="left:690px; top:514px; width:220px;text-align:center">Vertical speed</p>
+</div>
+<div class="steps stagger" style="flex:1; gap:18px">
+<div class="step"><p class="num">1</p><p style="font-size:32px">Notice within 30 seconds.</p></div>
+<div class="step"><p class="num">2</p><p style="font-size:32px">Cover it, say it, simplify.</p></div>
+<div class="step"><p class="num">3</p><p style="font-size:32px">Two minutes to settle within limits.</p></div>
+<div class="step"><p class="num">4</p><p style="font-size:32px">One approach with it covered, if rated.</p></div>
+</div>
+</div>
+</section>
+</div></div></div>
+<div class="deck-slide" id="7" role="group" aria-roledescription="slide" aria-label="Slide 7 of 11" data-label="Save hours" data-speaker-notes="Plan the ten hours across other lessons and keep a running total. One hour in a cross-country is worth more than another hour around the practice area."><div class="deck-fit"><div class="deck-scaler"><section id="c-f2-2-s4" style="gap:32px">
+<div class="head">
+<p class="eyebrow">Fold it into other lessons</p>
+<h2>Save hours</h2>
+</div>
+<table class="tbl roomy">
+<tr><th>Lesson</th><th>Instrument piece</th></tr>
+<tr><td><b>Day cross-country</b></td><td>First hour under the hood</td></tr>
+<tr><td><b>Night cross-country</b></td><td>Tracking and one approach</td></tr>
+<tr><td><b>TAA hours</b></td><td>Autopilot off, standby gauges</td></tr>
+</table>
+</section>
+</div></div></div>
+<div class="deck-slide" id="8" role="group" aria-roledescription="slide" aria-label="Slide 8 of 11" data-label="Risk management" data-speaker-notes="Ask the learner to name the risks before you show them. Then ask which one is most likely today, with this pilot, in this airplane, in this weather."><div class="deck-fit"><div class="deck-scaler"><section id="c-f2-2-risk">
+<div class="head">
+<p class="eyebrow">Risk management</p>
+<h2>What could go wrong, and the plan</h2>
+</div>
+<table class="tbl roomy">
+<tr><th>Risk</th><th>Mitigation</th></tr>
+<tr><td><b>Hours logged with the wrong words</b></td><td>Write “instrument training, view-limiting device, 61.129”</td></tr>
+<tr><td><b>Safety pilot distracted</b></td><td>Instructor looks outside, always</td></tr>
+<tr><td><b>Rust in a rated pilot</b></td><td>Start with ten minutes of basics</td></tr>
+</table>
+<p class="foot">Every risk gets a mitigation before the lesson starts</p>
+</section>
+</div></div></div>
+<div class="deck-slide" id="9" role="group" aria-roledescription="slide" aria-label="Slide 9 of 11" data-label="Assessment" data-speaker-notes="The learner marks their own level for each item first. Then you mark yours, and the debrief is about the gaps. Ask “What did you see?” before you say what you saw."><div class="deck-fit"><div class="deck-scaler"><section id="c-f2-2-assess">
+<div class="head">
+<p class="eyebrow">Assessment · learner-centered grading</p>
+<h2>You grade yourself first, then we compare</h2>
+</div>
+<table class="tbl tight">
+<tr><th>I watch for</th><th>Standard</th><th>Learner</th><th>CFI</th></tr>
+<tr><td><b>Control</b></td><td>Within limits and smooth</td><td></td><td></td></tr>
+<tr><td><b>Partial panel</b></td><td>Notices early, settles in two minutes</td><td></td><td></td></tr>
+<tr><td><b>Unusual attitudes</b></td><td>Right order, gentle</td><td></td><td></td></tr>
+<tr><td><b>Navigation</b></td><td>Within three-quarter scale</td><td></td><td></td></tr>
+</table>
+<div class="callout"><p class="small"><b>Score each 1 to 4:</b> 1 Describe · 2 Explain · 3 Practice (with coaching) · 4 Perform (alone, to standard)</p></div>
+<p class="foot">Completion standard: 4 on every item by the end of the block</p>
+</section>
+</div></div></div>
+<div class="deck-slide" id="10" role="group" aria-roledescription="slide" aria-label="Slide 10 of 11" data-label="Check for understanding" data-speaker-notes="Suggested answers:
+1. 10, at least 5 in a single-engine airplane.
+2. Often yes, if it was training that meets 61.129’s wording. The FAA has written letters about it. Have your instructor check your entries.
+3. No passengers for hire at night or on cross-countries of more than 50 NM.
+4. Slow roll-in, coordinated, 15° to 20° of bank, and telling them first."><div class="deck-fit"><div class="deck-scaler"><section id="c-f2-2-check" class="sky">
+<div class="head">
+<p class="eyebrow">Check for understanding</p>
+<h2>Explain it back</h2>
+</div>
+<ol style="gap:18px">
+<li>How many instrument training hours does the commercial need?</li>
+<li>Can instrument-rating training count?</li>
+<li>Without an instrument rating, what limits do you have?</li>
+<li>What makes a turn comfortable?</li>
+</ol>
+<p class="foot">Have the learner tie each answer to a flight they have made or will make</p>
+</section>
+</div></div></div>
+<div class="deck-slide" id="11" role="group" aria-roledescription="slide" aria-label="Slide 11 of 11" data-label="Conclusion" data-speaker-notes="Conclusion: the learner summarizes first, then you fill the gaps. Relate it back to the objective, record the rubric scores, and preview the next lesson so they can prepare."><div class="deck-fit"><div class="deck-scaler"><section id="c-f2-2-wrap" class="sky">
+<div class="head">
+<p class="eyebrow">Conclusion</p>
+<h2>Bring it together</h2>
+</div>
+<div class="cards stagger">
+<div class="card"><p class="num">1</p><h3>Summary</h3><p class="soft" style="font-size:30px">Meet the wording, fly half corrections, and fail something quietly each time.</p></div>
+<div class="card"><p class="num">2</p><h3>Back to the objective</h3><p class="soft" style="font-size:30px">Did the water spill?</p></div>
+<div class="card"><p class="num">3</p><h3>Next lesson</h3><p class="soft" style="font-size:30px">Day cross-country of two hours and more than 100 miles.</p></div>
+</div>
+<p class="foot">Recency: let the learner give the summary in their own words</p>
+</section>
+</div></div></div>
+</main>
+<div class="deck-ui" hidden></div>
+<div class="deck-notes" hidden></div>
+<script>(function(){var S=[].slice.call(document.querySelectorAll('.deck-slide')),B=document.body,U=document.querySelector('.deck-ui'),N=document.querySelector('.deck-notes'),cur=Math.max(0,(parseInt(location.hash.slice(1),10)||1)-1),on=false;
+if(cur>=S.length)cur=0;
+U.innerHTML='<button type="button" aria-label="Previous slide">‹ Back</button><span></span><button type="button" aria-label="Next slide">Next ›</button><button type="button" aria-label="Show or hide speaker notes">Notes</button>';
+var b=U.querySelectorAll('button'),C=U.querySelector('span');
+function fit(){var p=innerWidth>=900&&innerWidth>innerHeight;B.className=p?'present':'scroll';U.hidden=!p;var k=p?Math.min(innerWidth/1920,innerHeight/1080):innerWidth/1920;
+S.forEach(function(s){var f=s.firstChild;f.style.width=1920*k+'px';f.style.height=1080*k+'px';f.firstChild.style.transform='scale('+k+')'});show()}
+function show(){var p=B.className==='present';S.forEach(function(s,i){if(p&&i!==cur)s.setAttribute('data-off','');else s.removeAttribute('data-off')});C.textContent=(cur+1)+' / '+S.length;N.hidden=!(p&&on);N.textContent=S[cur].getAttribute('data-speaker-notes')||''}
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));try{history.replaceState(null,'','#'+(cur+1))}catch(e){}show()}
+b[0].onclick=function(){go(cur-1)};b[1].onclick=function(){go(cur+1)};b[2].onclick=function(){on=!on;show()};
+addEventListener('keydown',function(e){if(B.className!=='present'||e.metaKey||e.ctrlKey||e.altKey)return;var k=e.key;if(e.target.tagName==='BUTTON'&&(k===' '||k==='Enter'))return;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}else if(k==='Home')go(0);else if(k==='End')go(S.length-1);else if(k==='n'||k==='N'){on=!on;show()}else if((k==='f'||k==='F')&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(x0===null||B.className!=='present')return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)go(cur+(d<0?1:-1));x0=null});
+addEventListener('resize',fit);addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('img[data-still]'),function(i){if(!i.__a)i.__a=i.src;i.src=i.getAttribute('data-still')})});addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('img[data-still]'),function(i){if(i.__a)i.src=i.__a})});fit()})();
+</script>
+</body>
+</html>

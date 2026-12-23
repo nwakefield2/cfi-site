@@ -52,13 +52,31 @@ async function renderLessonCount() {
   } catch { /* leave default */ }
 }
 
-// ---------- Lessons page ----------
+// ---------- Lessons page: course cards, then every lesson by course, with search ----------
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+function lessonRow(l, course) {
+  return `
+    <li class="lrow">
+      <span class="num">${esc(l.num || "")}</span>
+      <div>
+        <h4><a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.title)}</a></h4>
+        <p>${esc(l.description || "")}</p>
+        <div class="links">
+          ${l.handout ? `<a href="${esc(l.handout)}" download="${esc(l.title)} - notes handout.pdf" title="PDF with each slide and its speaker notes">Notes PDF</a>` : ""}
+          ${(l.extras || []).map((x) => `<a href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("")}
+          <a href="${esc(l.href)}" download="${esc(l.file)}">Download slides</a>
+        </div>
+      </div>
+      <span class="time">${esc(course || l.time || "")}</span>
+    </li>`;
+}
+
 async function renderLibrary() {
   const root = document.getElementById("library");
   if (!root) return;
   const search = document.getElementById("search");
-  const chips = document.getElementById("chips");
-
+  const status = document.getElementById("search-status");
   let data;
   try {
     data = await loadJSON("data/lessons.json");
@@ -67,54 +85,64 @@ async function renderLibrary() {
     return;
   }
 
-  // Student lessons first; Fundamentals of Instruction is for people training to be instructors
-  const forInstructors = (c) => c.name === "Fundamentals of Instruction";
-  data.categories.sort((a, b) => forInstructors(a) - forInstructors(b));
+  document.getElementById("courses").innerHTML = data.categories.filter((c) => c.page).map((c) => `
+    <a class="card course-card" href="${esc(c.page)}">
+      <span class="icon" aria-hidden="true">${esc(c.icon || "")}</span>
+      <h3>${esc(c.name)}</h3>
+      <span class="who">${esc(c.audience || "")}</span>
+      <p>${esc(c.tagline || "")}</p>
+      <span class="more">${plural(c.lessons.length, "lesson")}${c.syllabus ? " and syllabus" : ""} →</span>
+    </a>`).join("");
 
-  let active = "All";
-  const names = ["All", ...data.categories.map((c) => c.name)];
-  chips.innerHTML = names.map((n) => `<button class="chip${n === active ? " on" : ""}" data-cat="${esc(n)}">${esc(n)}</button>`).join("");
+  const browse = data.categories.map((c) => {
+    const sections = [...new Set(c.lessons.map((l) => l.section))];
+    return `
+      <details class="lib">
+        <summary>${esc(c.name)} <small>${plural(c.lessons.length, "lesson")}</small></summary>
+        ${sections.map((s) => `
+          ${sections.length > 1 ? `<h3>${esc(s)}</h3>` : ""}
+          <ol class="rows">${c.lessons.filter((l) => l.section === s).map((l) => lessonRow(l)).join("")}</ol>`).join("")}
+      </details>`;
+  }).join("");
 
   function draw() {
-    const q = search.value.trim().toLowerCase();
-    const html = data.categories
-      .filter((c) => active === "All" || c.name === active)
-      .map((c) => {
-        const items = c.lessons.filter((l) => !q || `${l.title} ${l.description} ${c.name}`.toLowerCase().includes(q));
-        if (!items.length) return "";
-        return `
-          <div class="cat">
-            <h2>${esc(c.name)} <small>${items.length} lesson${items.length === 1 ? "" : "s"}${forInstructors(c) ? " · for instructor candidates" : ""}</small></h2>
-            <div class="lessons">
-              ${items.map((l) => `
-                <article class="card lesson">
-                  <h3>${esc(l.title)}</h3>
-                  <p>${esc(l.description || "")}</p>
-                  <div class="actions">
-                    <a class="view" href="${esc(l.href)}" target="_blank" rel="noopener">View slides ↗</a>
-                    <a class="dl" href="${esc(l.href)}" download="${esc(l.file)}">Download</a>
-                    ${l.handout ? `<a class="dl" href="${esc(l.handout)}" download="${esc(l.title)} - notes handout.pdf" title="PDF with each slide and its speaker notes">Notes PDF</a>` : ""}
-                    ${(l.extras || []).map((x) => `<a class="dl" href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("")}
-                  </div>
-                </article>`).join("")}
-            </div>
-          </div>`;
-      }).join("");
-    root.innerHTML = html || `<p class="empty">No lessons match “${esc(q)}”.</p>`;
+    const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) {
+      root.innerHTML = browse;
+      status.textContent = "";
+      return;
+    }
+    const hits = data.categories.flatMap((c) => c.lessons.map((l) => ({ c, l }))).filter(({ c, l }) => {
+      const text = `${l.title} ${l.description} ${l.topics || ""} ${l.goal || ""} ${c.name}`.toLowerCase();
+      return words.every((w) => text.includes(w));
+    });
+    const inTitle = ({ l }) => words.every((w) => l.title.toLowerCase().includes(w));
+    hits.sort((a, b) => inTitle(b) - inTitle(a));
+    status.textContent = hits.length ? `${plural(hits.length, "lesson")} found` : "No lessons match. Try a shorter or different word.";
+    root.innerHTML = hits.length ? `<ol class="rows">${hits.map(({ c, l }) => lessonRow(l, c.name)).join("")}</ol>` : "";
   }
-
-  chips.addEventListener("click", (e) => {
-    const b = e.target.closest(".chip");
-    if (!b) return;
-    active = b.dataset.cat;
-    chips.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === b));
-    draw();
-  });
   search.addEventListener("input", draw);
   draw();
+}
+
+// ---------- Course pages: add the Notes PDF links, which are made when the site is published ----------
+async function addHandouts() {
+  const rows = document.querySelectorAll(".lrow[data-href]");
+  if (!rows.length) return;
+  const base = document.body.dataset.root || "";
+  try {
+    const data = await loadJSON(`${base}data/lessons.json`);
+    const byHref = new Map(data.categories.flatMap((c) => c.lessons).map((l) => [l.href, l]));
+    rows.forEach((r) => {
+      const l = byHref.get(r.dataset.href);
+      if (l?.handout) r.querySelector(".links").insertAdjacentHTML("afterbegin",
+        `<a href="${esc(base + l.handout)}" download="${esc(l.title)} - notes handout.pdf">Notes PDF</a>`);
+    });
+  } catch { /* the lessons still work without the PDFs */ }
 }
 
 document.getElementById("year")?.append(new Date().getFullYear());
 renderGallery();
 renderLessonCount();
 renderLibrary();
+addHandouts();

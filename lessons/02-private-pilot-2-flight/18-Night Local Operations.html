@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Local Operations</title>
+<meta name="description" content="Lesson 2.6. Same airplane, same runway, half the information.">
+<meta name="lesson-category" content="Private Pilot Flight Lessons">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap">
+<style>
+:root {
+  --ink: #14202e;
+  --paper: #f4f5f0;
+  --card: #fbfbf8;
+  --panel: #0f1c2b;
+  --panel2: #18293c;
+  --soft: #4a5563;
+  --line: #d3d8d0;
+  --alt: #c2570c;
+  --bat: #1f5fc4;
+  --ctl: #0b7a6e;
+  --amber: #f0a43a;
+  --onDark: #eef1ea;
+  --softDark: #b8c4cf;
+}
+section {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Barlow', Arial, sans-serif;
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section h1, section h2, section h3 {
+  font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  font-weight: 600;
+  line-height: 1.05;
+  margin: 0;
+}
+section h1 { font-size: 132px; }
+section h2 { font-size: 72px; }
+section h3 { font-size: 44px; }
+section p, section li { font-size: 32px; line-height: 1.35; margin: 0; }
+section ul, section ol { margin: 0; padding-left: 40px; display: flex; flex-direction: column; gap: 14px; }
+.dark { background: var(--panel); color: var(--onDark); }
+.dark .soft { color: var(--softDark); }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--ctl); }
+.dark .eyebrow { color: var(--amber); }
+.soft { color: var(--soft); }
+.small { font-size: 26px; }
+.lede { font-size: 36px; color: var(--soft); max-width: 1400px; }
+.head { display: flex; flex-direction: column; gap: 16px; }
+.cards { display: flex; gap: 32px; }
+.card { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; }
+.card.alt { border-top: 10px solid var(--alt); }
+.card.bat { border-top: 10px solid var(--bat); }
+.card.ctl { border-top: 10px solid var(--ctl); }
+.dark .card { background: var(--panel2); border-color: #2c4157; }
+.big { font-family: 'Barlow Condensed', Arial, sans-serif; font-size: 96px; font-weight: 700; line-height: 1; }
+.c-alt { color: var(--alt); }
+.c-bat { color: var(--bat); }
+.c-ctl { color: var(--ctl); }
+.c-amber { color: var(--amber); }
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl th { font-size: 24px; letter-spacing: 2px; text-transform: uppercase; text-align: left; color: var(--soft); padding: 12px 20px; border-bottom: 3px solid var(--ink); }
+.tbl td { font-size: 28px; line-height: 1.3; padding: 16px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--soft); letter-spacing: 1px; }
+.dark .foot { color: var(--softDark); }
+.row { display: flex; gap: 56px; align-items: flex-start; }
+.steps { display: flex; flex-direction: column; gap: 20px; }
+.step { display: flex; gap: 24px; align-items: baseline; }
+.num { font-family: 'Barlow Condensed', Arial, sans-serif; font-size: 44px; font-weight: 700; color: var(--ctl); min-width: 44px; }
+.dark .num { color: var(--amber); }
+.callout { background: #e6efe9; border-left: 8px solid var(--ctl); padding: 24px 32px; border-radius: 6px; }
+.warn { background: #fbeadc; border-left: 8px solid var(--alt); padding: 24px 32px; border-radius: 6px; }
+.figwrap { position: relative; }
+.lbl { position: absolute; font-size: 26px; font-weight: 600; line-height: 1.2; }
+.imgbox { background: #ffffff; border: 2px solid var(--line); border-radius: 12px; }
+.fragment { opacity: 0; }
+.fragment.visible { opacity: 1; transition: opacity .4s; }
+.night { background: #0c1a2a; color: var(--onDark); }
+.night .eyebrow { color: var(--amber); }
+.night .soft, .night .lede { color: var(--softDark); }
+.night .foot { color: var(--softDark); }
+.night .card { background: #142638; border-color: #2c4157; }
+.night .num { color: var(--amber); }
+.night .tbl th { color: var(--softDark); border-bottom-color: var(--onDark); }
+.night .tbl td { border-bottom-color: #2c4157; }
+.lbl.on { color: var(--onDark); }
+.lbl.am { color: var(--amber); }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+.stagger > * { animation: rise .55s ease-out both; }
+.stagger > *:nth-child(2) { animation-delay: .15s; }
+.stagger > *:nth-child(3) { animation-delay: .3s; }
+.stagger > *:nth-child(4) { animation-delay: .45s; }
+.stagger > *:nth-child(5) { animation-delay: .6s; }
+.stagger > *:nth-child(6) { animation-delay: .75s; }
+.sky { background: #0e2236; color: var(--onDark); }
+.sky .eyebrow { color: var(--amber); }
+.sky .soft, .sky .lede, .sky .foot { color: var(--softDark); }
+.sky .card { background: #16304a; border-color: #2c4a66; }
+.sky .num { color: var(--amber); }
+.tbl.tight td { font-size: 26px; padding: 10px 16px; }
+.antidote { animation: rise .6s ease-out .9s both; }
+.code { font-family: 'Courier New', Courier, monospace; font-size: 40px; font-weight: 700; background: #0e2236; color: #f0a43a; padding: 20px 32px; border-radius: 10px; letter-spacing: 1px; }
+.code.sm { font-size: 32px; }
+.funnel { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.funnel > div { border-radius: 12px; padding: 22px 36px; display: flex; gap: 32px; align-items: baseline; color: #eef1ea; }
+.funnel h3 { color: #eef1ea; width: 220px; flex: none; }
+
+.tbl.roomy td { font-size: 32px; padding: 20px 20px; }
+
+html,body{margin:0;background:#0b1622}
+.deck-slide{position:relative}
+.deck-fit{position:relative;overflow:hidden;margin:0 auto}
+.deck-scaler{width:1920px;height:1080px;transform-origin:0 0}
+.deck-scaler>section{width:1920px;height:1080px;box-sizing:border-box;position:relative;overflow:hidden}
+.deck-scaler *{box-sizing:border-box}
+section b{font-weight:700}
+body.present .deck-slide[data-off]{display:none}
+body.present main{height:100vh;display:flex;align-items:center;justify-content:center}
+body.scroll .deck-slide{margin:0 0 10px}
+.deck-ui{position:fixed;right:14px;bottom:12px;display:flex;gap:6px;align-items:center;font:600 14px Barlow,Arial,sans-serif;color:#eef1ea;background:rgba(11,22,34,.78);border-radius:8px;padding:4px 6px;opacity:.35;transition:opacity .2s;z-index:5}
+.deck-ui:hover,.deck-ui:focus-within{opacity:1}
+.deck-ui[hidden],.deck-notes[hidden]{display:none}
+.deck-ui button{font:inherit;color:inherit;background:none;border:0;padding:8px 10px;border-radius:6px;cursor:pointer}
+.deck-ui button:hover,.deck-ui button:focus-visible{background:#24507d}
+.deck-notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:#fbfbf8;color:#14202e;font:17px/1.5 Barlow,Arial,sans-serif;padding:18px 24px 26px;white-space:pre-line;z-index:4;border-top:4px solid #f0a43a}
+@media print{@page{size:1920px 1080px;margin:0}body.present main{display:block;height:auto}.deck-slide,body.present .deck-slide[data-off]{display:block!important;break-after:page;margin:0!important;width:1920px!important;height:1080px!important}.deck-fit{width:1920px!important;height:1080px!important}.deck-scaler{transform:none!important}.deck-ui,.deck-notes{display:none!important}.deck-scaler *{animation:none!important;opacity:1}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (prefers-reduced-motion:reduce){.deck-scaler *{animation:none!important}}
+
+</style>
+</head>
+<body>
+<main>
+<div class="deck-slide" id="1" role="group" aria-roledescription="slide" aria-label="Slide 1 of 11" data-label="Night Local Operations" data-speaker-notes="Attention-getter: ask “The runway lights look closer than they are and there is nothing but dark below you. What is happening?” Let the learner answer before you say anything.
+
+A strong answer: The black-hole illusion. You feel high and fly a low approach.
+
+Numbers in this lesson are for a typical 172S. Use the POH and placards for the airplane you will fly."><div class="deck-fit"><div class="deck-scaler"><section id="p-f2-6-cover" class="sky" style="justify-content:flex-end; gap:28px">
+<img alt="Animated diagram: Night Local Operations" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTAwMCA1NjAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjU2MCI+PGNpcmNsZSBjeD0iOTAiIGN5PSI2MCIgcj0iMiIgZmlsbD0iI2VlZjFlYSIgc3Ryb2tlPSIjZWVmMWVhIiBzdHJva2Utd2lkdGg9IjEiLz48Y2lyY2xlIGN4PSIyMTAiIGN5PSIxMjAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iMzQwIiBjeT0iNTAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iNTYwIiBjeT0iOTAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iNzAwIiBjeT0iNDAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iODMwIiBjeT0iMTMwIiByPSIyIiBmaWxsPSIjZWVmMWVhIiBzdHJva2U9IiNlZWYxZWEiIHN0cm9rZS13aWR0aD0iMSIvPjxjaXJjbGUgY3g9IjkzMCIgY3k9IjcwIiByPSIyIiBmaWxsPSIjZWVmMWVhIiBzdHJva2U9IiNlZWYxZWEiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoICBkPSJNMzYwLDUyMCBMNDcwLDI2MCBNNjQwLDUyMCBMNTMwLDI2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVmMWVhIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iNCAyMiIvPjxsaW5lIHgxPSI0NzAiIHkxPSIyNTAiIHgyPSI1MzAiIHkyPSIyNTAiIHN0cm9rZT0iIzU3ZDE4YSIgc3Ryb2tlLXdpZHRoPSI3Ii8+PGNpcmNsZSBjeD0iMjMwIiBjeT0iNDAwIiByPSIxMSIgZmlsbD0iI2ZmNmI1ZSIgc3Ryb2tlPSIjZmY2YjVlIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI0MDAiIHI9IjExIiBmaWxsPSIjZmY2YjVlIiBzdHJva2U9IiNmZjZiNWUiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjI5NCIgY3k9IjQwMCIgcj0iMTEiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMzI2IiBjeT0iNDAwIiByPSIxMSIgZmlsbD0iI2VlZjFlYSIgc3Ryb2tlPSIjZWVmMWVhIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBpZD0icC1mMi02Y24iIGQ9Ik04MCwxNDAgQzI1MCwxOTAgMzgwLDIyMCA1MDAsMjYyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMGE0M2EiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxMiAxMiIvPjxjaXJjbGUgcj0iMTMiIGZpbGw9IiNmMGE0M2EiPjxhbmltYXRlTW90aW9uIGR1cj0iNXMiIGZpbGw9ImZyZWV6ZSI+PG1wYXRoIGhyZWY9IiNwLWYyLTZjbiIvPjwvYW5pbWF0ZU1vdGlvbj48L2NpcmNsZT48L3N2Zz4=" data-still="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTAwMCA1NjAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjU2MCI+PGNpcmNsZSBjeD0iOTAiIGN5PSI2MCIgcj0iMiIgZmlsbD0iI2VlZjFlYSIgc3Ryb2tlPSIjZWVmMWVhIiBzdHJva2Utd2lkdGg9IjEiLz48Y2lyY2xlIGN4PSIyMTAiIGN5PSIxMjAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iMzQwIiBjeT0iNTAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iNTYwIiBjeT0iOTAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iNzAwIiBjeT0iNDAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iODMwIiBjeT0iMTMwIiByPSIyIiBmaWxsPSIjZWVmMWVhIiBzdHJva2U9IiNlZWYxZWEiIHN0cm9rZS13aWR0aD0iMSIvPjxjaXJjbGUgY3g9IjkzMCIgY3k9IjcwIiByPSIyIiBmaWxsPSIjZWVmMWVhIiBzdHJva2U9IiNlZWYxZWEiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoICBkPSJNMzYwLDUyMCBMNDcwLDI2MCBNNjQwLDUyMCBMNTMwLDI2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVmMWVhIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iNCAyMiIvPjxsaW5lIHgxPSI0NzAiIHkxPSIyNTAiIHgyPSI1MzAiIHkyPSIyNTAiIHN0cm9rZT0iIzU3ZDE4YSIgc3Ryb2tlLXdpZHRoPSI3Ii8+PGNpcmNsZSBjeD0iMjMwIiBjeT0iNDAwIiByPSIxMSIgZmlsbD0iI2ZmNmI1ZSIgc3Ryb2tlPSIjZmY2YjVlIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI0MDAiIHI9IjExIiBmaWxsPSIjZmY2YjVlIiBzdHJva2U9IiNmZjZiNWUiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjI5NCIgY3k9IjQwMCIgcj0iMTEiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMzI2IiBjeT0iNDAwIiByPSIxMSIgZmlsbD0iI2VlZjFlYSIgc3Ryb2tlPSIjZWVmMWVhIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBpZD0icC1mMi02Y24iIGQ9Ik04MCwxNDAgQzI1MCwxOTAgMzgwLDIyMCA1MDAsMjYyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMGE0M2EiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxMiAxMiIvPjwvc3ZnPg==" style="position:absolute; left:1040px; top:72px; width:760px; height:426px;display:block">
+<p class="eyebrow">Private pilot flight lesson 2.6 · 1.5 night, 1.0 ground</p>
+<h1 style="font-size:112px">Night Local Operations</h1>
+<p class="lede" style="max-width:1300px">Same airplane, same runway, half the information.</p>
+<p class="foot">Generic Cessna 172 · Always use the POH for the airplane you fly</p>
+</section>
+</div></div></div>
+<div class="deck-slide" id="2" role="group" aria-roledescription="slide" aria-label="Slide 2 of 11" data-label="Objective" data-speaker-notes="Introduction. Attention: the cover question. Motivation: at night the hazards are the same but you can’t see them, so you replace eyesight with procedure. Overview: the four cards are the roadmap.
+
+The criteria are end-of-block criteria. On a first exposure, accept larger tolerances and help from the instructor; the learner can do more with you today than alone, and the numbers tighten as the help fades."><div class="deck-fit"><div class="deck-scaler"><section id="p-f2-6-goal" style="gap:32px">
+<div class="head">
+<p class="eyebrow">Lesson objective · behavior, conditions, criteria</p>
+<h2>What the learner will be able to do</h2>
+</div>
+<div class="callout" style="display:flex; flex-direction:column; gap:10px">
+<div style="display:flex; gap:32px; align-items:baseline"><p style="width:200px; flex:none"><b class="c-ctl">Behavior</b></p><p class="small" style="font-size:28px">The learner will preflight, taxi, fly the pattern and handle equipment failures at night.</p></div>
+<div style="display:flex; gap:32px; align-items:baseline"><p style="width:200px; flex:none"><b class="c-ctl">Conditions</b></p><p class="small" style="font-size:28px">Dual, night VFR, ceiling at least 3,000 feet and 5 miles visibility.</p></div>
+<div style="display:flex; gap:32px; align-items:baseline"><p style="width:200px; flex:none"><b class="c-ctl">Criteria</b></p><p class="small" style="font-size:28px">Stable approaches on the visual glidepath and five full-stop landings without help.</p></div>
+<div style="display:flex; gap:32px; align-items:baseline"><p style="width:200px; flex:none"><b class="c-ctl">Assessment</b></p><p class="small" style="font-size:28px">Landings on the rubric and two surprise failures.</p></div>
+</div>
+<div class="cards stagger" style="gap:24px">
+<div class="card ctl" style="padding:24px 28px; gap:8px"><div style="display:flex; gap:16px; align-items:baseline"><p class="num">1</p><h3 style="font-size:38px">Eyes</h3></div><p class="small">30 minutes</p></div>
+<div class="card ctl" style="padding:24px 28px; gap:8px"><div style="display:flex; gap:16px; align-items:baseline"><p class="num">2</p><h3 style="font-size:38px">Lights</h3></div><p class="small">Learn the colors</p></div>
+<div class="card ctl" style="padding:24px 28px; gap:8px"><div style="display:flex; gap:16px; align-items:baseline"><p class="num">3</p><h3 style="font-size:38px">Illusions</h3></div><p class="small">Trust the glidepath</p></div>
+<div class="card ctl" style="padding:24px 28px; gap:8px"><div style="display:flex; gap:16px; align-items:baseline"><p class="num">4</p><h3 style="font-size:38px">Failures</h3></div><p class="small">Practice dark</p></div>
+</div>
+<p class="foot">FAA-S-ACS-6C · AFH Ch. 11 · PHAK Ch. 17 · Area XI</p>
+</section>
+</div></div></div>
+<div class="deck-slide" id="3" role="group" aria-roledescription="slide" aria-label="Slide 3 of 11" data-label="Lesson plan" data-speaker-notes="Flight method: demonstration-performance. Explain on the ground, demonstrate in the air, let the learner perform while you coach, then go quiet and evaluate. Brief the positive three-step exchange of flight controls every time."><div class="deck-fit"><div class="deck-scaler"><section id="p-f2-6-plan" style="gap:32px">
+<div class="head">
+<p class="eyebrow">How this lesson runs · 1.5 night, 1.0 ground</p>
+<h2>Who does what, step by step</h2>
+</div>
+<table class="tbl tight">
+<tr><th>Phase</th><th>Instructor actions</th><th>Student actions</th></tr>
+<tr><td><b>Introduce · 5 min</b></td><td>Asks the cover question; states the objective</td><td>Answers; restates the objective in their own words</td></tr>
+<tr><td><b>Brief · 45 min</b></td><td>Turns off the room lights</td><td>Explains rods, cones and illusions</td></tr>
+<tr><td><b>Preflight · 15 min</b></td><td>Watches with a flashlight</td><td>Checks every light</td></tr>
+<tr><td><b>Pattern · 60 min</b></td><td>Fails the landing light, then the panel</td><td>Flies five full stops</td></tr>
+<tr><td><b>Assess · 10 min</b></td><td>Listens first, then grades the rubric</td><td>Self-assesses first, then answers the oral questions</td></tr>
+</table>
+<p class="soft small"><b>Equipment:</b> checklist, POH, model airplane, headset. <b>Weather alternative:</b> low ceiling, day performance landings and reschedule; wind, crosswind work if in limits; no-fly, night physiology session.</p>
+<p class="foot">Demonstration-performance: explain, demonstrate, perform, supervise, evaluate</p>
+</section>
+</div></div></div>
+<div class="deck-slide" id="4" role="group" aria-roledescription="slide" aria-label="Slide 4 of 11" data-label="Use the edges" data-speaker-notes="Meet after dark and sit in the airplane with the lights low. Have the learner find each switch by touch. Look at a faint star, then look just beside it, and it gets brighter."><div class="deck-fit"><div class="deck-scaler"><section id="p-f2-6-s1" style="gap:32px">
+<div class="head">
+<p class="eyebrow">Night eyes</p>
+<h2>Use the edges</h2>
+</div>
+<div class="stagger" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:24px">
+<div class="card alt" style="padding:28px 34px; gap:10px"><h3 style="font-size:42px">Adapt</h3><p style="font-size:31px">About 30 minutes in the dark. One bright light undoes it.</p></div>
+<div class="card alt" style="padding:28px 34px; gap:10px"><h3 style="font-size:42px">Off-center</h3><p style="font-size:31px">Look 5° to 10° beside an object. The center of your eye is night-blind.</p></div>
+<div class="card alt" style="padding:28px 34px; gap:10px"><h3 style="font-size:42px">Red light</h3><p style="font-size:31px">Saves night vision but hides red lines on charts.</p></div>
+<div class="card alt" style="padding:28px 34px; gap:10px"><h3 style="font-size:42px">Oxygen</h3><p style="font-size:31px">Vision starts to fade at 5,000 feet.</p></div>
+</div>
+</section>
+</div></div></div>
+<div class="deck-slide" id="5" role="group" aria-roledescription="slide" aria-label="Slide 5 of 11" data-label="Let the lights fly the glidepath" data-speaker-notes="If the runway has a visual glidepath, use it for every night landing. Ask, “Three red, one white?” Slightly low. Have the learner key the lights and see each brightness step."><div class="deck-fit"><div class="deck-scaler"><section id="p-f2-6-s2" class="sky" style="gap:32px">
+<div class="head">
+<p class="eyebrow">On final</p>
+<h2>Let the lights fly the glidepath</h2>
+</div>
+<div class="row" style="gap:56px">
+<div class="figwrap" style="width:1000px; height:560px; flex:none">
+<img alt="Let the lights fly the glidepath" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTAwMCA1NjAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjU2MCI+PGNpcmNsZSBjeD0iOTAiIGN5PSI2MCIgcj0iMiIgZmlsbD0iI2VlZjFlYSIgc3Ryb2tlPSIjZWVmMWVhIiBzdHJva2Utd2lkdGg9IjEiLz48Y2lyY2xlIGN4PSIyMTAiIGN5PSIxMjAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iMzQwIiBjeT0iNTAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iNTYwIiBjeT0iOTAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iNzAwIiBjeT0iNDAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iODMwIiBjeT0iMTMwIiByPSIyIiBmaWxsPSIjZWVmMWVhIiBzdHJva2U9IiNlZWYxZWEiIHN0cm9rZS13aWR0aD0iMSIvPjxjaXJjbGUgY3g9IjkzMCIgY3k9IjcwIiByPSIyIiBmaWxsPSIjZWVmMWVhIiBzdHJva2U9IiNlZWYxZWEiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoICBkPSJNMzYwLDUyMCBMNDcwLDI2MCBNNjQwLDUyMCBMNTMwLDI2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVmMWVhIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iNCAyMiIvPjxsaW5lIHgxPSI0NzAiIHkxPSIyNTAiIHgyPSI1MzAiIHkyPSIyNTAiIHN0cm9rZT0iIzU3ZDE4YSIgc3Ryb2tlLXdpZHRoPSI3Ii8+PGNpcmNsZSBjeD0iMjMwIiBjeT0iNDAwIiByPSIxMSIgZmlsbD0iI2ZmNmI1ZSIgc3Ryb2tlPSIjZmY2YjVlIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI0MDAiIHI9IjExIiBmaWxsPSIjZmY2YjVlIiBzdHJva2U9IiNmZjZiNWUiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjI5NCIgY3k9IjQwMCIgcj0iMTEiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMzI2IiBjeT0iNDAwIiByPSIxMSIgZmlsbD0iI2VlZjFlYSIgc3Ryb2tlPSIjZWVmMWVhIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBpZD0icC1mMi02ZjFuIiBkPSJNODAsMTQwIEMyNTAsMTkwIDM4MCwyMjAgNTAwLDI2MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjBhNDNhIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iMTIgMTIiLz48Y2lyY2xlIHI9IjEzIiBmaWxsPSIjZjBhNDNhIj48YW5pbWF0ZU1vdGlvbiBkdXI9IjVzIiBmaWxsPSJmcmVlemUiPjxtcGF0aCBocmVmPSIjcC1mMi02ZjFuIi8+PC9hbmltYXRlTW90aW9uPjwvY2lyY2xlPjwvc3ZnPg==" data-still="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTAwMCA1NjAiIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjU2MCI+PGNpcmNsZSBjeD0iOTAiIGN5PSI2MCIgcj0iMiIgZmlsbD0iI2VlZjFlYSIgc3Ryb2tlPSIjZWVmMWVhIiBzdHJva2Utd2lkdGg9IjEiLz48Y2lyY2xlIGN4PSIyMTAiIGN5PSIxMjAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iMzQwIiBjeT0iNTAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iNTYwIiBjeT0iOTAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iNzAwIiBjeT0iNDAiIHI9IjIiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIxIi8+PGNpcmNsZSBjeD0iODMwIiBjeT0iMTMwIiByPSIyIiBmaWxsPSIjZWVmMWVhIiBzdHJva2U9IiNlZWYxZWEiIHN0cm9rZS13aWR0aD0iMSIvPjxjaXJjbGUgY3g9IjkzMCIgY3k9IjcwIiByPSIyIiBmaWxsPSIjZWVmMWVhIiBzdHJva2U9IiNlZWYxZWEiIHN0cm9rZS13aWR0aD0iMSIvPjxwYXRoICBkPSJNMzYwLDUyMCBMNDcwLDI2MCBNNjQwLDUyMCBMNTMwLDI2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWVmMWVhIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iNCAyMiIvPjxsaW5lIHgxPSI0NzAiIHkxPSIyNTAiIHgyPSI1MzAiIHkyPSIyNTAiIHN0cm9rZT0iIzU3ZDE4YSIgc3Ryb2tlLXdpZHRoPSI3Ii8+PGNpcmNsZSBjeD0iMjMwIiBjeT0iNDAwIiByPSIxMSIgZmlsbD0iI2ZmNmI1ZSIgc3Ryb2tlPSIjZmY2YjVlIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSI0MDAiIHI9IjExIiBmaWxsPSIjZmY2YjVlIiBzdHJva2U9IiNmZjZiNWUiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjI5NCIgY3k9IjQwMCIgcj0iMTEiIGZpbGw9IiNlZWYxZWEiIHN0cm9rZT0iI2VlZjFlYSIgc3Ryb2tlLXdpZHRoPSIzIi8+PGNpcmNsZSBjeD0iMzI2IiBjeT0iNDAwIiByPSIxMSIgZmlsbD0iI2VlZjFlYSIgc3Ryb2tlPSIjZWVmMWVhIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBpZD0icC1mMi02ZjFuIiBkPSJNODAsMTQwIEMyNTAsMTkwIDM4MCwyMjAgNTAwLDI2MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjBhNDNhIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iMTIgMTIiLz48L3N2Zz4=" style="position:absolute; left:0; top:0; width:1000px; height:560px;display:block">
+<p class="lbl on" style="left:130px; top:425px; width:260px">PAPI: two red, two white is on glidepath</p>
+<p class="lbl on" style="left:560px; top:232px; width:300px">Green threshold lights</p>
+<p class="lbl on" style="left:660px; top:420px; width:310px">White edge lights</p>
+</div>
+<div class="steps stagger" style="flex:1; gap:18px">
+<div class="step"><p class="num">1</p><p style="font-size:32px">PAPI: two red and two white is right. <b>All red, you’re low.</b></p></div>
+<div class="step"><p class="num">2</p><p style="font-size:32px">Pilot-controlled lights: key 7, 5 or 3 times in 5 seconds.</p></div>
+<div class="step"><p class="num">3</p><p style="font-size:32px">White edge lights; the last 2,000 feet may be yellow on instrument runways.</p></div>
+<div class="step"><p class="num">4</p><p style="font-size:32px">Red at the far end; blue on taxiways.</p></div>
+</div>
+</div>
+<p class="foot">Airport beacon: green and white is a civil land airport</p>
+</section>
+</div></div></div>
+<div class="deck-slide" id="6" role="group" aria-roledescription="slide" aria-label="Slide 6 of 11" data-label="What you feel, what to do" data-speaker-notes="Sketch the black hole: lights beyond the runway and nothing before it. It feels high, so pilots fly low. The defense is the same each time: trust a glidepath, not the feeling."><div class="deck-fit"><div class="deck-scaler"><section id="p-f2-6-s3" style="gap:32px">
+<div class="head">
+<p class="eyebrow">Illusions</p>
+<h2>What you feel, what to do</h2>
+</div>
+<table class="tbl roomy">
+<tr><th>Illusion</th><th>Tricks you into</th><th>Defense</th></tr>
+<tr><td><b>Black hole</b></td><td>Too low</td><td>PAPI or a computed descent</td></tr>
+<tr><td><b>Narrow or upsloping runway</b></td><td>Too low</td><td>Glidepath aid; know the width</td></tr>
+<tr><td><b>Autokinesis</b></td><td>Chasing a still light</td><td>Keep your eyes moving</td></tr>
+<tr><td><b>False horizon</b></td><td>Banking to match lights</td><td>Attitude indicator</td></tr>
+</table>
+</section>
+</div></div></div>
+<div class="deck-slide" id="7" role="group" aria-roledescription="slide" aria-label="Slide 7 of 11" data-label="Dark cockpit drills" data-speaker-notes="Do the landing without the landing light on purpose, with you ready. Ask the learner to show you where both flashlights are right now, without looking."><div class="deck-fit"><div class="deck-scaler"><section id="p-f2-6-s4" style="gap:32px">
+<div class="head">
+<p class="eyebrow">When things fail</p>
+<h2>Dark cockpit drills</h2>
+</div>
+<table class="tbl roomy">
+<tr><th>Failure</th><th>Do</th></tr>
+<tr><td><b>Landing light</b></td><td>Normal approach, flare on edge lights, power trickle</td></tr>
+<tr><td><b>Panel lights</b></td><td>Flashlight around your neck</td></tr>
+<tr><td><b>Electrical</b></td><td>No flaps, no runway lights from your radio; divert to a lit airport</td></tr>
+<tr><td><b>Engine</b></td><td>Same steps; choose dark, open ground near a road, light on at the end</td></tr>
+</table>
+<div class="callout"><p class="small">Legal extras at night: position lights, anti-collision light, spare fuses if used, landing light if for hire, and 45 minutes of fuel.</p></div>
+</section>
+</div></div></div>
+<div class="deck-slide" id="8" role="group" aria-roledescription="slide" aria-label="Slide 8 of 11" data-label="Risk management" data-speaker-notes="Ask the learner to name the risks before you show them. Then ask which one is most likely today, with this pilot, in this airplane, in this weather."><div class="deck-fit"><div class="deck-scaler"><section id="p-f2-6-risk">
+<div class="head">
+<p class="eyebrow">Risk management</p>
+<h2>What could go wrong, and the plan</h2>
+</div>
+<table class="tbl roomy">
+<tr><th>Risk</th><th>Mitigation</th></tr>
+<tr><td><b>Unlit obstacles</b></td><td>Fly published altitudes; know the pattern</td></tr>
+<tr><td><b>Fatigue</b></td><td>Night lessons only after a rested day</td></tr>
+<tr><td><b>Weather you can’t see</b></td><td>Watch the temperature-dew point spread; lights going fuzzy mean cloud or fog</td></tr>
+</table>
+<p class="foot">Every risk gets a mitigation before the lesson starts</p>
+</section>
+</div></div></div>
+<div class="deck-slide" id="9" role="group" aria-roledescription="slide" aria-label="Slide 9 of 11" data-label="Assessment" data-speaker-notes="The learner marks their own level for each item first. Then you mark yours, and the debrief is about the gaps. Ask “What did you see?” before you say what you saw."><div class="deck-fit"><div class="deck-scaler"><section id="p-f2-6-assess">
+<div class="head">
+<p class="eyebrow">Assessment · learner-centered grading</p>
+<h2>You grade yourself first, then we compare</h2>
+</div>
+<table class="tbl tight">
+<tr><th>I watch for</th><th>Standard</th><th>Learner</th><th>CFI</th></tr>
+<tr><td><b>Preparation</b></td><td>Lights, flashlights, night adaptation</td><td></td><td></td></tr>
+<tr><td><b>Pattern</b></td><td>Altitude ±100 ft; on the PAPI</td><td></td><td></td></tr>
+<tr><td><b>Landings</b></td><td>Five full stops, no help</td><td></td><td></td></tr>
+<tr><td><b>Failures</b></td><td>Calm, correct first actions</td><td></td><td></td></tr>
+</table>
+<div class="callout"><p class="small"><b>Score each 1 to 4:</b> 1 Describe · 2 Explain · 3 Practice (with coaching) · 4 Perform (alone, to standard)</p></div>
+<p class="foot">Completion standard: 4 on every item by the end of the block</p>
+</section>
+</div></div></div>
+<div class="deck-slide" id="10" role="group" aria-roledescription="slide" aria-label="Slide 10 of 11" data-label="Check for understanding" data-speaker-notes="Suggested answers:
+1. From the end of evening civil twilight to the beginning of morning civil twilight.
+2. From sunset to sunrise.
+3. You are well below the glidepath. Level off or climb.
+4. 45 minutes at normal cruise.
+5. Fly a normal approach, use the edge lights for the flare, and carry a little power until touchdown."><div class="deck-fit"><div class="deck-scaler"><section id="p-f2-6-check" class="sky">
+<div class="head">
+<p class="eyebrow">Check for understanding</p>
+<h2>Explain it back</h2>
+</div>
+<ol style="gap:18px">
+<li>When may you log night time?</li>
+<li>When must position lights be on?</li>
+<li>All four PAPI lights are red. What does it mean?</li>
+<li>What is the night fuel reserve?</li>
+<li>How do you land without a landing light?</li>
+</ol>
+<p class="foot">Have the learner tie each answer to a flight they have made or will make</p>
+</section>
+</div></div></div>
+<div class="deck-slide" id="11" role="group" aria-roledescription="slide" aria-label="Slide 11 of 11" data-label="Conclusion" data-speaker-notes="Conclusion: the learner summarizes first, then you fill the gaps. Relate it back to the objective, record the rubric scores, and preview the next lesson so they can prepare."><div class="deck-fit"><div class="deck-scaler"><section id="p-f2-6-wrap" class="sky">
+<div class="head">
+<p class="eyebrow">Conclusion</p>
+<h2>Bring it together</h2>
+</div>
+<div class="cards stagger">
+<div class="card"><p class="num">1</p><h3>Summary</h3><p class="soft" style="font-size:30px">Protect your eyes, believe the glidepath, and rehearse failures.</p></div>
+<div class="card"><p class="num">2</p><h3>Back to the objective</h3><p class="soft" style="font-size:30px">It looks high and it’s all black below. What do you check?</p></div>
+<div class="card"><p class="num">3</p><h3>Next lesson</h3><p class="soft" style="font-size:30px">Night cross-country.</p></div>
+</div>
+<p class="foot">Recency: let the learner give the summary in their own words</p>
+</section>
+</div></div></div>
+</main>
+<div class="deck-ui" hidden></div>
+<div class="deck-notes" hidden></div>
+<script>(function(){var S=[].slice.call(document.querySelectorAll('.deck-slide')),B=document.body,U=document.querySelector('.deck-ui'),N=document.querySelector('.deck-notes'),cur=Math.max(0,(parseInt(location.hash.slice(1),10)||1)-1),on=false;
+if(cur>=S.length)cur=0;
+U.innerHTML='<button type="button" aria-label="Previous slide">‹ Back</button><span></span><button type="button" aria-label="Next slide">Next ›</button><button type="button" aria-label="Show or hide speaker notes">Notes</button>';
+var b=U.querySelectorAll('button'),C=U.querySelector('span');
+function fit(){var p=innerWidth>=900&&innerWidth>innerHeight;B.className=p?'present':'scroll';U.hidden=!p;var k=p?Math.min(innerWidth/1920,innerHeight/1080):innerWidth/1920;
+S.forEach(function(s){var f=s.firstChild;f.style.width=1920*k+'px';f.style.height=1080*k+'px';f.firstChild.style.transform='scale('+k+')'});show()}
+function show(){var p=B.className==='present';S.forEach(function(s,i){if(p&&i!==cur)s.setAttribute('data-off','');else s.removeAttribute('data-off')});C.textContent=(cur+1)+' / '+S.length;N.hidden=!(p&&on);N.textContent=S[cur].getAttribute('data-speaker-notes')||''}
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));try{history.replaceState(null,'','#'+(cur+1))}catch(e){}show()}
+b[0].onclick=function(){go(cur-1)};b[1].onclick=function(){go(cur+1)};b[2].onclick=function(){on=!on;show()};
+addEventListener('keydown',function(e){if(B.className!=='present'||e.metaKey||e.ctrlKey||e.altKey)return;var k=e.key;if(e.target.tagName==='BUTTON'&&(k===' '||k==='Enter'))return;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}else if(k==='Home')go(0);else if(k==='End')go(S.length-1);else if(k==='n'||k==='N'){on=!on;show()}else if((k==='f'||k==='F')&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',function(e){if(x0===null||B.className!=='present')return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)go(cur+(d<0?1:-1));x0=null});
+addEventListener('resize',fit);addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('img[data-still]'),function(i){if(!i.__a)i.__a=i.src;i.src=i.getAttribute('data-still')})});addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('img[data-still]'),function(i){if(i.__a)i.src=i.__a})});fit()})();
+</script>
+</body>
+</html>

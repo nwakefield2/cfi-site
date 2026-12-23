@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "private-pilot",
+    "name": "Private Pilot",
+    "audience": "Start here if you're new to flying",
+    "icon": "🎓",
+    "tagline": "From your first flight to your first pilot certificate: ground school, first solo, cross-country trips, and checkride prep.",
+    "syllabus": "02-private-pilot-1-ground-school/00-Private Pilot Syllabus.html",
+    "folders": ["02-private-pilot-1-ground-school", "02-private-pilot-2-flight", "02-private-pilot"],
+    "cta": "Ask about Private Pilot training"
+  },
+  {
+    "slug": "flying-companion",
+    "name": "Flying Companion",
+    "audience": "For spouses, family, and friends of pilots",
+    "icon": "🤝",
+    "tagline": "For the person in the right seat. Feel at home in the airplane, help the pilot, and know what to do if the pilot can't fly.",
+    "syllabus": "05-flying-companion-course/00-Flying Companion Course Syllabus.html",
+    "folders": ["05-flying-companion-course"],
+    "cta": "Ask about the companion course"
+  },
+  {
+    "slug": "commercial-pilot",
+    "name": "Commercial Pilot",
+    "audience": "For private pilots building toward 250 hours",
+    "icon": "🏅",
+    "tagline": "Fly with more precision and learn the rules for getting paid to do it: commercial maneuvers, required experience, and checkride prep.",
+    "syllabus": "04-commercial-pilot-1-ground-school/00-Commercial Pilot Syllabus.html",
+    "folders": ["04-commercial-pilot-1-ground-school", "04-commercial-pilot-2-flight", "04-commercial-pilot"],
+    "cta": "Ask about Commercial training"
+  },
+  {
+    "slug": "instrument-rating",
+    "name": "Instrument Rating",
+    "audience": "Study materials for pilots learning to fly IFR",
+    "icon": "🌥️",
+    "tagline": "Fly by instruments, from the basic scan through holds, approaches, and real IFR trips.",
+    "syllabus": "03-instrument-1-ground-school/00-Instrument Rating Syllabus.html",
+    "folders": ["03-instrument-1-ground-school", "03-instrument-2-flight"],
+    "notice": "These are free study materials. Flight training for the instrument rating has to be given by an instrument instructor (CFII), so use them alongside your lessons with one."
+  },
+  {
+    "slug": "fundamentals-of-instruction",
+    "name": "Fundamentals of Instruction",
+    "audience": "For pilots training to become instructors",
+    "icon": "📋",
+    "tagline": "How people learn, how to plan a lesson, and how to communicate with students.",
+    "folders": ["01-fundamentals-of-instruction"]
+  }
+]

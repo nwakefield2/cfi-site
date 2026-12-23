@@ -25,9 +25,21 @@ That's it. GitHub rebuilds the lesson list automatically, and the site updates i
 - **Extra handouts (quizzes, worksheets, answer keys):** put the PDF in `lessons/Handouts/` and name it
   `<lesson title> - <button label>.pdf`, e.g. `C172N Electrical System - Quiz.pdf`. It shows up as a
   **Quiz** button on that lesson's card. The lesson title is the one shown on its card.
-- **New category:** make a new folder, e.g. `lessons/03-instrument/`. The folder name becomes
-  the heading ("Instrument"). Leading numbers only set the order and are hidden.
-- Delete `lessons/01-fundamentals-of-instruction/01-sample-lesson.html` once you have real lessons.
+- **Which course a lesson belongs to** depends on its folder. `lessons/courses.json` lists the folders for each course.
+  A new folder that isn't listed there still shows up in the library, under its own name.
+
+## Courses
+
+Each course has a page (`courses/<name>.html`) that is **built for you**. Don't edit those files; edit these instead:
+
+- **Lessons, order, goals, and tables** come from the course syllabus, the `00-… Syllabus.html` file in its folder.
+  Add a lesson to the syllabus and it appears in that spot on the course page. A lesson that's in the folder but not in
+  the syllabus is listed under "More lessons".
+- **Course name, tagline, order, and button** are in `lessons/courses.json`.
+- **The Flying Companion introduction and insurance note** are in `_courses/flying-companion.html`. Another course can
+  have an introduction too: name the file after the course's `slug`.
+- Don't rename lesson files or folders without updating the links in the syllabus. The build prints a warning if a
+  syllabus lists a lesson it can't find.
 
 ## License
 

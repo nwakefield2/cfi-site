@@ -78,10 +78,10 @@ function handoutHtml(title, slides) {
 
 (async () => {
   const lessonsDir = path.join(site, "lessons");
-  const files = findLessons(lessonsDir);
+  const files = findLessons(lessonsDir).filter((f) => fs.readFileSync(f, "utf8").includes("deck-slide")); // not the syllabi
   const browser = await chromium.launch();
   const made = {};
-  for (const file of files) {
+  const one = async (file) => {
     const rel = path.relative(site, file).split(path.sep).join("/"); // lessons/…/x.html
     const out = path.join(site, "handouts", path.relative(lessonsDir, file)).replace(/\.html$/, ".pdf");
     try {
@@ -101,7 +101,10 @@ function handoutHtml(title, slides) {
     } catch (e) {
       console.log(`handout FAILED for ${rel}: ${e.message}`);
     }
-  }
+  };
+  // Four at a time: with 100+ lessons, one by one takes too long.
+  const queue = [...files];
+  await Promise.all([1, 2, 3, 4].map(async () => { while (queue.length) await one(queue.shift()); }));
   await browser.close();
 
   const dataFile = path.join(site, "data", "lessons.json");
