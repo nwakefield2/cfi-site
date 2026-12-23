@@ -323,7 +323,7 @@ def course_page(c: dict) -> str:
 </main>
 
 <footer>
-  <div class="wrap"><span>© <span id="year"></span> Nathan Wakefield</span><span>cfi.2timothy2.org</span></div>
+  <div class="wrap"><span>© <span id="year"></span> Nathan Wakefield</span><span>cfi.2timothy2.org</span><span>This site uses Google Analytics cookies to count visits. <a href="https://policies.google.com/technologies/partner-sites" style="color:inherit">How Google uses this data</a></span></div>
 </footer>
 <script src="../assets/site.js"></script>
 </body>
@@ -376,6 +376,20 @@ def version_assets(site_dir: Path) -> None:
             code = hashlib.sha256((site_dir / asset).read_bytes()).hexdigest()[:10]
             text = text.replace(f'{asset}"', f'{asset}?v={code}"')
         f.write_text(text, encoding="utf-8")
+
+
+def add_analytics(site_dir: Path) -> None:
+    """Put assets/analytics.js (visitor counting) in the head of every published page."""
+    script = f"<script>{(ROOT / 'assets' / 'analytics.js').read_text(encoding='utf-8')}</script>\n"
+    n = 0
+    for f in sorted(site_dir.rglob("*.html")):
+        text = f.read_text(encoding="utf-8", errors="ignore")
+        i = text.lower().find("</head>")
+        if i == -1 or script in text:
+            continue
+        f.write_text(text[:i] + script + text[i:], encoding="utf-8")
+        n += 1
+    print(f"analytics added to {n} pages")
 
 
 def url_of(rel: str) -> str:
@@ -447,6 +461,7 @@ def main() -> None:
         inject_replay(Path(sys.argv[2]))
         add_seo(Path(sys.argv[2]))
         version_assets(Path(sys.argv[2]))
+        add_analytics(Path(sys.argv[2]))
         return
     DATA.mkdir(exist_ok=True)
     lessons = build_lessons()
