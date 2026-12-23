@@ -229,12 +229,22 @@ th, td { text-align: left; vertical-align: top; padding: 8px 14px 8px 0; border-
 .companion .eyebrow { color: var(--amber); }
 .companion .fine { color: #b9c9dc; margin: 20px 0 0; }
 .companion .btn-row { margin-top: 22px; }
-.companion-grid { display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
+.companion-grid { display: grid; grid-template-columns: 1fr minmax(0, 500px); gap: 56px; align-items: center; }
 @media (max-width: 800px) {
   .companion-grid, .companion-intro { grid-template-columns: 1fr; gap: 28px; }
-  .companion img, .companion-intro img { max-width: 260px; }
+  .companion-intro img { max-width: 260px; }
 }
 .license { padding: 0; margin-top: 48px; max-width: 760px; }
 .license h2 { font-size: 1.35rem; margin-bottom: 8px; }
 .license p { margin: 0 0 12px; }
 .note { background: #fff8ec; border: 1px solid #f5d9a8; color: #7a5410; padding: 12px 16px; border-radius: 10px; font-size: .92rem; margin-top: 40px; }
+
+/* Video: shows a cover picture; site.js swaps in the YouTube player when it's pressed */
+.video { margin: 0; max-width: 760px; }
+.video a, .video iframe { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #0a1a30; }
+.video img, .companion .video img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+.video .play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: rgba(10, 26, 48, .88); border: 3px solid #fff; transition: transform .15s; }
+.video .play::after { content: ""; position: absolute; left: 27px; top: 20px; border-left: 25px solid #fff; border-top: 15px solid transparent; border-bottom: 15px solid transparent; }
+.video a:hover .play, .video a:focus-visible .play { transform: scale(1.08); }
+.video a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.video figcaption { margin-top: 12px; font-size: .95rem; }

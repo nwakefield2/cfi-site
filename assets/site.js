@@ -146,3 +146,18 @@ renderGallery();
 renderLessonCount();
 renderLibrary();
 addHandouts();
+
+// ---------- Videos: load the YouTube player only when someone presses play ----------
+document.querySelectorAll("a[data-video]").forEach((a) => a.addEventListener("click", (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let people open it in a new tab
+  e.preventDefault();
+  const player = document.createElement("iframe");
+  player.src = `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0`;
+  player.title = a.dataset.title;
+  player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  player.allowFullscreen = true;
+  player.referrerPolicy = "strict-origin-when-cross-origin";
+  a.replaceWith(player);
+  player.focus();
+  if (window.gtag) gtag("event", "video_play", { video_title: a.dataset.title });
+}));
