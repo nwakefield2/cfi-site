@@ -1349,10 +1349,10 @@
     {
       "name": "Instrument Rating",
       "slug": "instrument-rating",
-      "audience": "Study materials for pilots learning to fly IFR",
+      "audience": "For pilots learning to fly by instruments",
       "icon": "\ud83c\udf25\ufe0f",
-      "tagline": "Fly by instruments, from the basic scan through holds, approaches, and real IFR trips.",
-      "notice": "These are free study materials. Flight training for the instrument rating has to be given by an instrument instructor (CFII), so use them alongside your lessons with one.",
+      "tagline": "Learn to fly IFR, from the basic scan through holds, approaches, and real IFR trips.",
+      "cta": "Ask about instrument ground lessons",
       "syllabus": "lessons/03-instrument-1-ground-school/00-Instrument Rating Syllabus.html",
       "page": "courses/instrument-rating.html",
       "lessons": [
