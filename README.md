@@ -32,8 +32,8 @@ That's it. GitHub rebuilds the lesson list automatically, and the site updates i
 ## License
 
 Lesson slides and handouts are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except material from others (FAA charts and
-illustrations, Cessna POH figures, credited photos). The notice is on `lessons.html`. If a new lesson uses someone else's
-image, credit it on the slide with its license.
+illustrations, credited photos). The notice is on `lessons.html`. If a new lesson uses someone else's
+image, credit it on the slide with its license. Don't include scanned POH pages; point students to the figure instead.
 
 ## Adding photos
 
