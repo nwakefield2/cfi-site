@@ -29,6 +29,12 @@ That's it. GitHub rebuilds the lesson list automatically, and the site updates i
   the heading ("Instrument"). Leading numbers only set the order and are hidden.
 - Delete `lessons/01-fundamentals-of-instruction/01-sample-lesson.html` once you have real lessons.
 
+## License
+
+Lesson slides and handouts are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except material from others (FAA charts and
+illustrations, Cessna POH figures, credited photos). The notice is on `lessons.html`. If a new lesson uses someone else's
+image, credit it on the slide with its license.
+
 ## Adding photos
 
 - Headshot: `images/headshot.jpg` (portrait, about 4:5)

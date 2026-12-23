@@ -187,4 +187,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 .lesson .actions .view { background: var(--navy); color: #fff; }
 .lesson .actions .dl { border: 1px solid var(--line); color: var(--navy-2); }
 .lesson .actions a:hover { filter: brightness(1.1); }
+.license { padding: 0; margin-top: 48px; max-width: 760px; }
+.license h2 { font-size: 1.35rem; margin-bottom: 8px; }
+.license p { margin: 0 0 12px; }
 .note { background: #fff8ec; border: 1px solid #f5d9a8; color: #7a5410; padding: 12px 16px; border-radius: 10px; font-size: .92rem; margin-top: 40px; }

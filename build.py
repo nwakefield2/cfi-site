@@ -184,6 +184,7 @@ def add_seo(site_dir: Path) -> None:
             tags.append(f'<meta name="description" content="{e(desc)}">')
         tags += [
             '<meta name="author" content="Nathan Wakefield, CFI">',
+            '<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">',
             '<meta property="og:type" content="article">',
             f'<meta property="og:title" content="{e(l["title"])}">',
             f'<meta property="og:description" content="{e(desc)}">',
