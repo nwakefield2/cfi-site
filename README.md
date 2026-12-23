@@ -45,7 +45,7 @@ Each course has a page (`courses/<name>.html`) that is **built for you**. Don't 
 
 Lesson slides and handouts are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except material from others (FAA charts and
 illustrations, credited photos). The notice is on `lessons.html`. If a new lesson uses someone else's
-image, credit it on the slide with its license. Don't include scanned POH pages; point students to the figure instead.
+image, credit it on the slide with its license. Pictures shared by several lessons are in `lessons/images/`; `faa-` files come from FAA handbooks (public domain) and `commons-` files from Wikimedia Commons, credited on each slide. Don't include scanned POH pages; point students to the figure instead.
 
 ## Adding photos
 
