@@ -23,7 +23,15 @@
           "goal": "explain how lift, weight, thrust and drag act in level flight, climbs, descents and turns.",
           "topics": "The four forces; Angle of attack; Drag; Left-turning tendencies",
           "done": "Draws the four forces for each phase, defines angle of attack correctly, and predicts what changes when speed, bank or flaps change.",
-          "section": "Ground school"
+          "section": "Ground school",
+          "video": {
+            "id": "6FsEXmfrK4o",
+            "seconds": 672,
+            "date": "2026-12-23T15:32:21-08:00",
+            "description": "What's holding a Cessna 172 up, and what would make it stop? By the end of this lesson you can answer both questions and draw the answer on a whiteboard.",
+            "cover": "images/video-how-an-airplane-flies.webp",
+            "minutes": 11
+          }
         },
         {
           "title": "Stability, Load Factor, Stalls and Spins",

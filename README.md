@@ -28,6 +28,18 @@ That's it. GitHub rebuilds the lesson list automatically, and the site updates i
 - **Which course a lesson belongs to** depends on its folder. `lessons/courses.json` lists the folders for each course.
   A new folder that isn't listed there still shows up in the library, under its own name.
 
+## Adding a video to a lesson
+
+```sh
+python3 tools/add-video.py https://youtu.be/VIDEO_ID "01-How an Airplane Flies.html"
+python3 build.py
+```
+
+The first line gets the length, date and cover picture from YouTube and records them in `lessons/videos.json`.
+The video then shows under that lesson on its course page, with a link in the lesson library. Commit and push to publish.
+If you rename a lesson file, rename it in `lessons/videos.json` too.
+(The Flying Companion introduction video is separate; it's in `_courses/flying-companion.html`.)
+
 ## Courses
 
 Each course has a page (`courses/<name>.html`) that is **built for you**. Don't edit those files; edit these instead:

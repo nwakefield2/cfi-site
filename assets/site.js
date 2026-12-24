@@ -63,6 +63,7 @@ function lessonRow(l, course) {
         <h4><a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.title)}</a></h4>
         <p>${esc(l.description || "")}</p>
         <div class="links">
+          ${l.video ? `<a href="https://youtu.be/${esc(l.video.id)}" target="_blank" rel="noopener">▶ Watch video (${esc(l.video.minutes)} min)</a>` : ""}
           ${l.handout ? `<a href="${esc(l.handout)}" download="${esc(l.title)} - notes handout.pdf" title="PDF with each slide and its speaker notes">Notes PDF</a>` : ""}
           ${(l.extras || []).map((x) => `<a href="${esc(x.href)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join("")}
           <a href="${esc(l.href)}" download="${esc(l.file)}">Download slides</a>

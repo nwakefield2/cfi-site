@@ -248,3 +248,9 @@ th, td { text-align: left; vertical-align: top; padding: 8px 14px 8px 0; border-
 .video a:hover .play, .video a:focus-visible .play { transform: scale(1.08); }
 .video a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 .video figcaption { margin-top: 12px; font-size: .95rem; }
+/* In a lesson list the cover is small, and grows when the video plays */
+.lrow .video { max-width: 300px; margin: 12px 0 8px; }
+.lrow .video:has(iframe) { max-width: 760px; }
+.lrow .video .play { transform: scale(.7); }
+.lrow .video a:hover .play, .lrow .video a:focus-visible .play { transform: scale(.78); }
+.lrow .video figcaption { margin-top: 8px; font-size: .9rem; }

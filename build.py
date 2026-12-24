@@ -164,6 +164,7 @@ def build_lessons() -> dict:
             cat["page"] = f"courses/{c['slug']}.html"
         out.append({**cat, "tables": plan["tables"], "lessons": lessons})
     attach_handouts(out)
+    attach_videos(out)
     return {"count": sum(len(c["lessons"]) for c in out), "categories": out}
 
 
@@ -185,6 +186,19 @@ def attach_handouts(categories: list) -> None:
     for c in categories:  # answer keys after the handouts they answer
         for l in c["lessons"]:
             l.get("extras", []).sort(key=lambda x: ("key" in x["label"].lower(), x["label"]))
+
+
+def attach_videos(categories: list) -> None:
+    """Add the videos in lessons/videos.json (made by tools/add-video.py) to their lessons."""
+    f = LESSONS / "videos.json"
+    videos = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    for c in categories:
+        for l in c["lessons"]:
+            v = videos.pop(l["file"], None)
+            if v:
+                l["video"] = {**v, "minutes": max(1, round(v["seconds"] / 60))}
+    for name in videos:
+        print(f"WARNING: lessons/videos.json has a video for a lesson that isn't there: {name}")
 
 
 def build_gallery() -> list:
@@ -223,6 +237,24 @@ def course_page(c: dict) -> str:
         sections.setdefault(l["section"], []).append(l)
     purposes = {r[0].split(":")[0]: r[1] for n in ("Stages", "Two parts") for r in c["tables"].get(n, [])[1:]}
 
+    def video(l: dict) -> str:
+        v = l.get("video")
+        if not v:
+            return ""
+        watch = f"https://youtu.be/{v['id']}"
+        ld = json.dumps({"@context": "https://schema.org", "@type": "VideoObject", "name": l["title"],
+                         "description": v["description"], "thumbnailUrl": SITE_URL + v["cover"], "uploadDate": v["date"],
+                         "duration": f"PT{v['seconds'] // 60}M{v['seconds'] % 60}S", "url": watch,
+                         "embedUrl": f"https://www.youtube.com/embed/{v['id']}"}, ensure_ascii=False).replace("</", "<\\/")
+        return f"""<figure class="video">
+              <a href="{watch}" data-video="{e(v["id"])}" data-title="{e(l["title"])}" target="_blank" rel="noopener" aria-label="Play video: {e(l["title"])} ({v["minutes"]} min)">
+                <img src="{link(v["cover"])}" width="1280" height="720" loading="lazy" alt="">
+                <span class="play" aria-hidden="true"></span>
+              </a>
+              <figcaption>Watch the lesson ({v["minutes"]} min)</figcaption>
+              <script type="application/ld+json">{ld}</script>
+            </figure>"""
+
     def row(l: dict) -> str:
         goal = l.get("goal", "")
         more = "".join(f"<p><strong>{k}:</strong> {e(v)}</p>" for k, v in (
@@ -234,7 +266,7 @@ def course_page(c: dict) -> str:
           <span class="num">{num}</span>
           <div>
             <h3><a href="{link(l["href"])}" target="_blank" rel="noopener">{e(l["title"])}</a></h3>
-            <p>{e(l["description"])}</p>
+            <p>{e(l["description"])}</p>{video(l)}
             {f"<details><summary>Lesson details</summary>{more}</details>" if more else ""}
             <div class="links">{extras}</div>
           </div>
