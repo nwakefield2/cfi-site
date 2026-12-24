@@ -1,9 +1,16 @@
 {
   "01-How an Airplane Flies.html": {
-    "id": "6FsEXmfrK4o",
+    "id": "A8CW4eG3eGA",
     "seconds": 672,
-    "date": "2026-12-23T15:32:21-08:00",
-    "description": "What's holding a Cessna 172 up, and what would make it stop? By the end of this lesson you can answer both questions and draw the answer on a whiteboard.",
+    "date": "2026-12-24T04:23:55-08:00",
+    "description": "What's holding an airplane up, and what would make it stop? By the end of this lesson you can answer both questions and draw the answer on a whiteboard.",
     "cover": "images/video-how-an-airplane-flies.webp"
+  },
+  "05-If the Pilot Cannot Fly.html": {
+    "id": "8-1psmVqJww",
+    "seconds": 478,
+    "date": "2026-12-24T04:23:16-08:00",
+    "description": "A simple plan for the day your pilot can't fly: fly level, clear the pilot, call for help, and breathe. You will probably never need it, but when you know what you would do, it's easier to relax and enjoy the trip.",
+    "cover": "images/video-if-the-pilot-cannot-fly.webp"
   }
 }

@@ -2,7 +2,7 @@
 """
 Attach a YouTube video to a lesson:
 
-  python3 tools/add-video.py https://youtu.be/6FsEXmfrK4o "01-How an Airplane Flies.html"
+  python3 tools/add-video.py https://youtu.be/A8CW4eG3eGA "01-How an Airplane Flies.html"
 
 Looks up the length, date and description, saves the cover picture as images/video-<lesson>.webp,
 and records it all in lessons/videos.json. Then run build.py. Running it again for the same lesson
@@ -53,6 +53,8 @@ def main() -> None:
         "date": field("uploadDate"),
         "description": field("shortDescription").split("\n\n")[0].replace("\n", " ").strip(),
     }
+    if not entry["seconds"]:
+        sys.exit("YouTube is still processing this video. Try again in a few minutes.")
     try:
         cover = get(f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg")
     except urllib.error.HTTPError:
