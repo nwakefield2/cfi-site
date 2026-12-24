@@ -1,16 +1,23 @@
 {
   "01-How an Airplane Flies.html": {
-    "id": "A8CW4eG3eGA",
+    "id": "_kYZNpoZwBY",
     "seconds": 672,
-    "date": "2026-12-24T04:23:55-08:00",
+    "date": "2026-12-24T06:56:14-08:00",
     "description": "What's holding an airplane up, and what would make it stop? By the end of this lesson you can answer both questions and draw the answer on a whiteboard.",
     "cover": "images/video-how-an-airplane-flies.webp"
   },
   "05-If the Pilot Cannot Fly.html": {
-    "id": "8-1psmVqJww",
+    "id": "08IRc3wtNzE",
     "seconds": 478,
-    "date": "2026-12-24T04:23:16-08:00",
+    "date": "2026-12-24T07:10:15-08:00",
     "description": "A simple plan for the day your pilot can't fly: fly level, clear the pilot, call for help, and breathe. You will probably never need it, but when you know what you would do, it's easier to relax and enjoy the trip.",
     "cover": "images/video-if-the-pilot-cannot-fly.webp"
+  },
+  "02-Stability Load Factor Stalls and Spins.html": {
+    "id": "wj_UA70r_-k",
+    "seconds": 847,
+    "date": "2026-12-24T07:09:39-08:00",
+    "description": "The same Cessna, on the same day, can stall at 48 knots or at 68 knots. What changed? By the end of this lesson you can solve that puzzle, say what to do in a stall, and name the two things it takes to make a spin.",
+    "cover": "images/video-stability-load-factor-stalls-and-spins.webp"
   }
 }

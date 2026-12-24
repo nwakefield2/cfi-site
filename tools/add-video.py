@@ -2,9 +2,10 @@
 """
 Attach a YouTube video to a lesson:
 
-  python3 tools/add-video.py https://youtu.be/A8CW4eG3eGA "01-How an Airplane Flies.html"
+  python3 tools/add-video.py https://youtu.be/_kYZNpoZwBY "01-How an Airplane Flies.html"
 
-Looks up the length, date and description, saves the cover picture as images/video-<lesson>.webp,
+Looks up the length, date and description, saves the cover picture (from ~/Movies/CFI Uploads if it's
+there, otherwise from YouTube) as images/video-<lesson>.webp,
 and records it all in lessons/videos.json. Then run build.py. Running it again for the same lesson
 replaces that lesson's video. Needs cwebp (brew install webp).
 """
@@ -19,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VIDEOS = ROOT / "lessons" / "videos.json"
+UPLOADS = Path.home() / "Movies" / "CFI Uploads"
 
 
 def get(url: str) -> bytes:
@@ -55,10 +57,14 @@ def main() -> None:
     }
     if not entry["seconds"]:
         sys.exit("YouTube is still processing this video. Try again in a few minutes.")
-    try:
-        cover = get(f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg")
-    except urllib.error.HTTPError:
-        sys.exit("No full-size cover picture yet. Add a custom thumbnail on YouTube, or try again in a few minutes.")
+    own = [f for x in (".jpg", ".jpeg", ".png") if (f := UPLOADS / (Path(lesson).stem + x)).exists()]
+    if own:  # the original cover, so the site doesn't depend on YouTube having it yet
+        cover = own[0].read_bytes()
+    else:
+        try:
+            cover = get(f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg")
+        except urllib.error.HTTPError:
+            sys.exit("No full-size cover picture yet. Add a custom thumbnail on YouTube, or try again in a few minutes.")
     slug = re.sub(r"[^a-z0-9]+", "-", re.sub(r"^\d+[\s._-]*", "", Path(lesson).stem).lower()).strip("-")
     entry["cover"] = f"images/video-{slug}.webp"
     with tempfile.TemporaryDirectory() as tmp:

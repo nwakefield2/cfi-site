@@ -38,6 +38,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+CHANNEL = "@NathanWakefieldCFI"  # the only channel this uploads to
 FOLDER = Path.home() / "Movies" / "CFI Uploads"
 CONFIG = Path.home() / ".config" / "cfi-youtube"
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
@@ -108,7 +109,11 @@ def channel_name() -> str:
     items = json.loads(body).get("items")
     if not items:
         sys.exit("That Google account has no YouTube channel.")
-    return items[0]["snippet"]["title"]
+    name, handle = items[0]["snippet"]["title"], items[0]["snippet"].get("customUrl", "")
+    if handle.lower() != CHANNEL.lower():
+        sys.exit(f"This sign-in is for {name} ({handle or 'no handle'}), not {CHANNEL}. Nothing was uploaded. "
+                 f"Sign in again and choose {CHANNEL}.")
+    return f"{name} ({handle})"
 
 
 def read_key(secret_file: str) -> dict:
@@ -135,9 +140,11 @@ def finish_sign_in(client: dict, redirect: str, verifier: str, code: str) -> Non
     answer = json.loads(body)
     if not set(SCOPES.split()) <= set(answer.get("scope", "").split()):
         sys.exit("Both YouTube boxes need to be ticked on Google's permission page. Run login again.")
+    _token.update(value=answer["access_token"], until=time.time() + answer["expires_in"] - 120)
+    name = channel_name()  # stops here, keeping the old sign-in, if it's the wrong channel
     save_private(CONFIG / "login.json", {"client_id": client["client_id"], "client_secret": client["client_secret"],
                                          "refresh_token": answer["refresh_token"]})
-    print(f"Connected to the channel: {channel_name()}")
+    print(f"Connected to the channel: {name}")
 
 
 def login_link(secret_file: str) -> None:
@@ -314,6 +321,7 @@ def upload(name: str, at: str | None = None, private: bool = False) -> None:
         sys.exit(f"Already uploaded: https://youtu.be/{state['id']}")
     if problems:
         sys.exit(f"{stem} isn't ready:\n  - " + "\n  - ".join(problems))
+    channel = channel_name()
     if not state.get("id"):
         # Always say who can see it, and never leave it to YouTube's default.
         status_part = {"privacyStatus": "private" if private or at else "public", "embeddable": True, "publicStatsViewable": True,
@@ -321,7 +329,7 @@ def upload(name: str, at: str | None = None, private: bool = False) -> None:
         if at:
             status_part["publishAt"] = when(at)
         info = item["video"].stat()
-        print(f"Uploading to {channel_name()}: {item['title']}\n  {info.st_size / 1e6:.0f} MB, "
+        print(f"Uploading to {channel}: {item['title']}\n  {info.st_size / 1e6:.0f} MB, "
               + (f"private until {at}" if at else status_part["privacyStatus"]))
         same = {"file": str(item["video"]), "size": info.st_size, "mtime": info.st_mtime, "title": item["title"],
                 "description": item["description"], "status": status_part}
