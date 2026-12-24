@@ -8,6 +8,7 @@ Put three files in the folder, all named after the lesson file:
   02-Some Lesson.jpg     the cover picture (.jpg or .png)
 
   python3 tools/upload-video.py login ~/Downloads/client_secret_XXXX.json    once: connect the channel
+                                    (from a phone: login-link KEYFILE, approve, then login-finish "ADDRESS")
   python3 tools/upload-video.py check                                        what's ready, what's missing
   python3 tools/upload-video.py upload "02-Some Lesson"                      uploads as PUBLIC
   python3 tools/upload-video.py upload "02-Some Lesson" --at "2026-12-28 07:00"   private, then public at that time
@@ -110,10 +111,60 @@ def channel_name() -> str:
     return items[0]["snippet"]["title"]
 
 
-def login(secret_file: str) -> None:
+def read_key(secret_file: str) -> dict:
     client = json.loads(Path(secret_file).expanduser().read_text()).get("installed")
     if not client:
         sys.exit("That isn't a Desktop app key. In Google Cloud, create an OAuth client of type 'Desktop app'.")
+    return client
+
+
+def sign_in_url(client: dict, redirect: str, state: str, verifier: str) -> str:
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
+    return AUTH_URL + "?" + urllib.parse.urlencode({
+        "client_id": client["client_id"], "redirect_uri": redirect, "response_type": "code", "scope": SCOPES,
+        "state": state, "code_challenge": challenge, "code_challenge_method": "S256",
+        "access_type": "offline", "prompt": "consent"})
+
+
+def finish_sign_in(client: dict, redirect: str, verifier: str, code: str) -> None:
+    status, _, body = call("POST", TOKEN_URL, urllib.parse.urlencode({
+        "client_id": client["client_id"], "client_secret": client["client_secret"], "code": code,
+        "code_verifier": verifier, "redirect_uri": redirect, "grant_type": "authorization_code"}).encode())
+    if status != 200:
+        fail("Signing in", status, body)
+    answer = json.loads(body)
+    if not set(SCOPES.split()) <= set(answer.get("scope", "").split()):
+        sys.exit("Both YouTube boxes need to be ticked on Google's permission page. Run login again.")
+    save_private(CONFIG / "login.json", {"client_id": client["client_id"], "client_secret": client["client_secret"],
+                                         "refresh_token": answer["refresh_token"]})
+    print(f"Connected to the channel: {channel_name()}")
+
+
+def login_link(secret_file: str) -> None:
+    """Sign in from another device: its last page won't load, but that page's address holds a one-time code.
+    The code is useless without the key and verifier, which stay on this Mac."""
+    pending = {"client": read_key(secret_file), "redirect": "http://127.0.0.1:8765",
+               "state": secrets.token_urlsafe(24), "verifier": secrets.token_urlsafe(64)}
+    save_private(CONFIG / "pending.json", pending)
+    print(sign_in_url(**pending))
+
+
+def login_finish(address: str) -> None:
+    f = CONFIG / "pending.json"
+    if not f.exists():
+        sys.exit("Run login-link first.")
+    p = json.loads(f.read_text())
+    q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(address.strip()).query))
+    if not secrets.compare_digest(q.get("state", "").encode(), p["state"].encode()):
+        sys.exit("That address doesn't belong to the latest sign-in link. Use the newest link.")
+    if "code" not in q:
+        sys.exit(f"Google didn't approve the sign-in: {q.get('error', 'no code in the address')}")
+    finish_sign_in(p["client"], p["redirect"], p["verifier"], q["code"])
+    f.unlink()
+
+
+def login(secret_file: str) -> None:
+    client = read_key(secret_file)
     got: dict = {}
     state, verifier = secrets.token_urlsafe(24), secrets.token_urlsafe(64)
 
@@ -133,11 +184,7 @@ def login(secret_file: str) -> None:
     server = HTTPServer(("127.0.0.1", 0), Back)
     server.timeout = 5
     redirect = f"http://127.0.0.1:{server.server_port}"
-    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
-    url = AUTH_URL + "?" + urllib.parse.urlencode({
-        "client_id": client["client_id"], "redirect_uri": redirect, "response_type": "code", "scope": SCOPES,
-        "state": state, "code_challenge": challenge, "code_challenge_method": "S256",
-        "access_type": "offline", "prompt": "consent"})
+    url = sign_in_url(client, redirect, state, verifier)
     print(f"Opening Google sign-in in your browser. If it doesn't open, go to:\n{url}\n", flush=True)
     webbrowser.open(url)
     stop = time.time() + 300
@@ -146,17 +193,7 @@ def login(secret_file: str) -> None:
     server.server_close()
     if "code" not in got:
         sys.exit(f"Sign-in didn't finish: {got.get('error', 'no answer within 5 minutes')}")
-    status, _, body = call("POST", TOKEN_URL, urllib.parse.urlencode({
-        "client_id": client["client_id"], "client_secret": client["client_secret"], "code": got["code"],
-        "code_verifier": verifier, "redirect_uri": redirect, "grant_type": "authorization_code"}).encode())
-    if status != 200:
-        fail("Signing in", status, body)
-    answer = json.loads(body)
-    if not set(SCOPES.split()) <= set(answer.get("scope", "").split()):
-        sys.exit("Both YouTube boxes need to be ticked on Google's permission page. Run login again.")
-    save_private(CONFIG / "login.json", {"client_id": client["client_id"], "client_secret": client["client_secret"],
-                                         "refresh_token": answer["refresh_token"]})
-    print(f"Connected to the channel: {channel_name()}")
+    finish_sign_in(client, redirect, verifier, got["code"])
 
 
 # ---------- The folder ----------
@@ -319,6 +356,8 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("login").add_argument("secret_file")
+    sub.add_parser("login-link").add_argument("secret_file")
+    sub.add_parser("login-finish").add_argument("address")
     sub.add_parser("check")
     up = sub.add_parser("upload")
     up.add_argument("name")
@@ -329,6 +368,10 @@ def main() -> None:
     FOLDER.mkdir(parents=True, exist_ok=True)
     if a.cmd == "login":
         login(a.secret_file)
+    elif a.cmd == "login-link":
+        login_link(a.secret_file)
+    elif a.cmd == "login-finish":
+        login_finish(a.address)
     elif a.cmd == "check":
         check()
     else:

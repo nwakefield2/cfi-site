@@ -355,7 +355,7 @@ def course_page(c: dict) -> str:
 </main>
 
 <footer>
-  <div class="wrap"><span>© <span id="year"></span> Nathan Wakefield</span><span>cfi.2timothy2.org</span><span>This site uses Google Analytics cookies to count visits. <a href="https://policies.google.com/technologies/partner-sites" style="color:inherit">How Google uses this data</a></span></div>
+  <div class="wrap"><span>© <span id="year"></span> Nathan Wakefield</span><span>cfi.2timothy2.org</span><span>This site uses Google Analytics cookies to count visits. <a href="https://policies.google.com/technologies/partner-sites" style="color:inherit">How Google uses this data</a> · <a href="../privacy.html" style="color:inherit">Privacy policy</a></span></div>
 </footer>
 <script src="../assets/site.js"></script>
 </body>
@@ -402,7 +402,7 @@ def inject_replay(site_dir: Path) -> None:
 def version_assets(site_dir: Path) -> None:
     """Tag the stylesheet and script links with a short code that changes when the file does,
     so returning visitors never see a new page with an old, saved stylesheet."""
-    for f in [site_dir / "index.html", site_dir / "lessons.html", *sorted((site_dir / "courses").glob("*.html"))]:
+    for f in [site_dir / "index.html", site_dir / "lessons.html", site_dir / "privacy.html", *sorted((site_dir / "courses").glob("*.html"))]:
         text = f.read_text(encoding="utf-8")
         for asset in ("assets/style.css", "assets/site.js"):
             code = hashlib.sha256((site_dir / asset).read_bytes()).hexdigest()[:10]
@@ -479,7 +479,7 @@ def add_seo(site_dir: Path) -> None:
     lib.write_text(page, encoding="utf-8")
 
     # Sitemap and robots.txt
-    urls = [SITE_URL, SITE_URL + "lessons.html"] + [SITE_URL + c["page"] for c in data["categories"] if c.get("page")] + [url_of(l["href"]) for _, l in lessons]
+    urls = [SITE_URL, SITE_URL + "lessons.html", SITE_URL + "privacy.html"] + [SITE_URL + c["page"] for c in data["categories"] if c.get("page")] + [url_of(l["href"]) for _, l in lessons]
     (site_dir / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
