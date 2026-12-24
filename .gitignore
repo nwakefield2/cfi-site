@@ -6,3 +6,4 @@ photo-originals/
 *.HEIC
 tools/node_modules/
 originals/
+client_secret*.json

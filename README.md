@@ -28,6 +28,20 @@ That's it. GitHub rebuilds the lesson list automatically, and the site updates i
 - **Which course a lesson belongs to** depends on its folder. `lessons/courses.json` lists the folders for each course.
   A new folder that isn't listed there still shows up in the library, under its own name.
 
+## Uploading a video to YouTube
+
+Videos wait in `~/Movies/CFI Uploads`, outside iCloud and outside this project. Each one is three files named after its
+lesson: the video, a `.txt` (title on the first line, then the description), and a cover picture.
+`INSTRUCTIONS.md` in that folder has the details.
+
+```sh
+python3 tools/upload-video.py check                     # what's ready
+python3 tools/upload-video.py upload "02-Lesson Name"   # uploads as public
+```
+
+Add `--at "2026-12-28 07:00"` to release it later, or `--private` to keep it hidden. The one-time `login` step is
+described at the top of the script. The sign-in is stored in `~/.config/cfi-youtube`; never put it in this project.
+
 ## Adding a video to a lesson
 
 ```sh
